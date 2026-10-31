@@ -75,7 +75,7 @@ export const NavBar = () => {
           </Nav>
           <span className="navbar-text">
             <div className="social-icon">
-              <a href="https://linkedin.com/in/rudrajoshi25" target="_blank" rel="noreferrer"><img src={navIcon1} alt="LinkedIn" /></a>
+              <a href="https://linkedin.com/in/rudrajoshi-ai" target="_blank" rel="noreferrer"><img src={navIcon1} alt="LinkedIn" /></a>
               <a href="https://github.com/RudraJoshi25" target="_blank" rel="noreferrer"><img src={navIconGithub} alt="GitHub" /></a>
               <a href={`mailto:${CONTACT_EMAIL}`}><img src={navIconMail} alt="Email" /></a>
             </div>
