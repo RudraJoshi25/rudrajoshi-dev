@@ -12,10 +12,10 @@ const PANELS = {
   projects: [
     {
       title: "HealthEcho",
-      tag: "ML + Real-time",
+      tag: "LLM + Full-stack",
       description:
-        "Real-time dashboard for wearable health monitoring. FastAPI backend with ML models doing data filtering, anomaly detection and alert generation for wellness tracking.",
-      stack: ["FastAPI", "ML models", "Anomaly detection", "Dashboards"],
+        "Symptom-analysis chatbot: describe symptoms in plain text and get brief health advice from a hosted LLM. A Next.js 15 frontend (TypeScript, Tailwind) posts to an Express.js backend that calls Together AI's Mixtral-8x7B-Instruct.",
+      stack: ["Next.js 15", "Express.js", "Together AI · Mixtral", "TypeScript + Tailwind"],
       imgUrl: healthechoImg,
       url: "https://healthecho.vercel.app/",
       cta: "Visit site",
@@ -61,20 +61,21 @@ const PANELS = {
       title: "Cognitive Chair — IEEE Research Paper",
       tag: "Publication",
       description:
-        "Peer-reviewed paper on the brain-controlled wheelchair: signal acquisition, EEG/EOG classification approach, and real-world trial results. Published in IEEE Xplore.",
-      stack: ["IEEE", "EEG / EOG", "Classification", "Trials"],
+        "Cognitive-Chair: AI based advanced Brain Sensing Wheelchair for Paraplegic/Quadriplegic people. A wheelchair controlled through EEG and EOG signals. Won the Best Paper Award at AIST-2022 and is published in IEEE Xplore.",
+      stack: ["IEEE Xplore", "EEG / EOG", "Best Paper, AIST-2022"],
       imgUrl: chairImg,
       url: "https://ieeexplore.ieee.org/document/10065338",
       cta: "Read on IEEE Xplore",
-      askPrompt: "Summarise the Cognitive Chair research paper — methodology and results.",
+      askPrompt: "Summarise the Cognitive Chair research paper — what does it propose?",
     },
     {
       title: "Patent Application",
       tag: "Intellectual Property",
       description:
-        "Indian patent application 202211058943 A, building on the assistive-mobility work. Filed 15 Oct 2022 and published in Patent Office Journal 42/2022 on 21 Oct 2022. The AI has read the full document, so ask it for the plain-English version of what it claims.",
-      stack: ["Assistive tech", "Published application", "IN 202211058943 A"],
-      imgUrl: chairImg,
+        "Indian patent application 202211058943 A, 'Intelligent Face Recognition System using Deep Recurrent Neural Network'. Filed 15 Oct 2022 and published in Patent Office Journal 42/2022 on 21 Oct 2022.",
+      stack: ["Indian patent", "Published application", "IN 202211058943 A"],
+      imgUrl: null,
+      plateText: "IN 202211058943 A",
       url: null,
       cta: null,
       askPrompt: "Explain the patent application in plain English — what does it claim?",
@@ -222,7 +223,11 @@ export const Projects = () => {
                   }}
                   aria-label={p.url ? `Open ${p.title}` : p.title}
                 >
-                  <img src={p.imgUrl} alt={p.title} loading="lazy" />
+                  {p.imgUrl ? (
+                    <img src={p.imgUrl} alt={p.title} loading="lazy" />
+                  ) : (
+                    <div className="pq-show-plate">{p.plateText}</div>
+                  )}
                   <span className="pq-show-tag">{p.tag}</span>
                 </div>
 
