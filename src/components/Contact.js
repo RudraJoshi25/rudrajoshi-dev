@@ -1,13 +1,14 @@
 import { useEffect, useRef } from "react";
 import { Container, Row, Col } from "react-bootstrap";
 import contactImg from "../assets/img/contact-img.svg";
-import { gsap, ScrollTrigger } from "../lib/motion";
+import { gsap, ScrollTrigger, useDeckMode } from "../lib/motion";
 import { Tether } from "./Tether";
 import { CONTACT_EMAIL } from "../siteConfig";
 
 export const Contact = () => {
   const rootRef = useRef(null);
   const playedRef = useRef(false);
+  const deckMode = useDeckMode();
 
   useEffect(() => {
     const play = () => {
@@ -27,7 +28,7 @@ export const Contact = () => {
     window.addEventListener("pq:deck-active", onActive);
 
     let st = null;
-    if (window.innerWidth < 900) {
+    if (!deckMode) {
       st = ScrollTrigger.create({ trigger: rootRef.current, start: "top 70%", onEnter: play });
     }
 
@@ -35,7 +36,7 @@ export const Contact = () => {
       window.removeEventListener("pq:deck-active", onActive);
       st?.kill();
     };
-  }, []);
+  }, [deckMode]);
 
   return (
     <section className="contact" id="connect" ref={rootRef}>

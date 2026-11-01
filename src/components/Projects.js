@@ -5,7 +5,7 @@ import drlImg from "../assets/img/Deep_Reinforcement_Learning.jpg";
 import chairImg from "../assets/img/CognitiveChair.jpg";
 import { openAskAI } from "./AskAI";
 import { registerNested } from "./Deck";
-import { gsap } from "../lib/motion";
+import { gsap, reducedMotion, useDeckMode } from "../lib/motion";
 import "./Projects.css";
 
 const PANELS = {
@@ -98,11 +98,35 @@ export const Projects = () => {
   const indexRef = useRef(0);
   tabRef.current = activeTab;
 
-  const deckMode = useRef(
-    typeof window !== "undefined" && window.innerWidth >= 900
-  ).current;
+  const deckMode = useDeckMode();
+
+  const revealPanel = (i, delay) => {
+    const panel = trackRef.current?.children[i];
+    if (!panel || reducedMotion()) return;
+    gsap.fromTo(
+      panel.querySelectorAll(".pq-show-info > *"),
+      { y: 22, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.5, stagger: 0.06, delay, ease: "power2.out" }
+    );
+  };
+
+  const showProgress = (i, instant) =>
+    gsap.to(".pq-show-progress-fill", {
+      scaleX: (i + 1) / PANELS[tabRef.current].length,
+      duration: instant ? 0 : 0.8,
+      ease: "power3.inOut",
+    });
 
   const slideTo = (i, instant = false) => {
+    /* Scroll mode: the viewport is a native scroll-snap carousel. Scroll it
+       and let the observer below sync dots, progress and the reveal. */
+    if (!deckMode) {
+      viewportRef.current?.scrollTo({
+        left: i * viewportRef.current.clientWidth,
+        behavior: instant || reducedMotion() ? "auto" : "smooth",
+      });
+      return;
+    }
     indexRef.current = i;
     setPanelIndex(i);
     const x = -i * (viewportRef.current?.clientWidth || 0);
@@ -110,21 +134,42 @@ export const Projects = () => {
       gsap.set(trackRef.current, { x });
     } else {
       gsap.to(trackRef.current, { x, duration: 0.8, ease: "power3.inOut" });
-      const panel = trackRef.current?.children[i];
-      if (panel) {
-        gsap.fromTo(
-          panel.querySelectorAll(".pq-show-info > *"),
-          { y: 22, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.5, stagger: 0.06, delay: 0.35, ease: "power2.out" }
-        );
-      }
+      revealPanel(i, 0.35);
     }
-    gsap.to(".pq-show-progress-fill", {
-      scaleX: (i + 1) / PANELS[tabRef.current].length,
-      duration: instant ? 0 : 0.8,
-      ease: "power3.inOut",
-    });
+    showProgress(i, instant);
   };
+
+  /* Scroll mode: whichever panel is mostly in the carousel is current.
+     Like the desktop slide, an incoming panel's text hides the moment it
+     starts entering and staggers back in once the panel has arrived. */
+  useEffect(() => {
+    if (deckMode) return;
+    indexRef.current = 0;
+    setPanelIndex(0);
+    showProgress(0, true);
+    const panels = [...trackRef.current.children];
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const i = panels.indexOf(entry.target);
+          if (i === indexRef.current) return;
+          if (entry.intersectionRatio < 0.6) {
+            if (!reducedMotion()) gsap.set(entry.target.querySelectorAll(".pq-show-info > *"), { opacity: 0 });
+            return;
+          }
+          indexRef.current = i;
+          setPanelIndex(i);
+          showProgress(i, false);
+          revealPanel(i, 0.05);
+        });
+      },
+      { root: viewportRef.current, threshold: [0.02, 0.6] }
+    );
+    panels.forEach((p) => io.observe(p));
+    return () => io.disconnect();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [deckMode, activeTab]);
 
   /* The deck offers us every wheel step while this section is on stage.
      We consume it — sliding one panel sideways — only when the pointer is
@@ -178,7 +223,7 @@ export const Projects = () => {
   const panels = PANELS[activeTab];
 
   return (
-    <section className="pq-show" id="projects" ref={rootRef}>
+    <section className={`pq-show${deckMode ? "" : " pq-show-swipe"}`} id="projects" ref={rootRef}>
       <div className="pq-show-head">
         <div className="pq-show-head-left">
           <span className="pq-kicker">02 &mdash; Work</span>
@@ -293,7 +338,11 @@ export const Projects = () => {
           ))}
         </div>
         <span className="pq-show-hint">
-          Scroll over a panel to browse &mdash; scroll outside it to skip ahead
+          {deckMode ? (
+            <>Scroll over a panel to browse &mdash; scroll outside it to skip ahead</>
+          ) : (
+            "Swipe to browse"
+          )}
         </span>
       </div>
     </section>

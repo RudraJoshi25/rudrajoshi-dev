@@ -302,6 +302,63 @@
   background: linear-gradient(90.21deg, #aa367c -5.91%, #4a2fbd 111.58%);
 }
 
+/* --------------------- Scroll mode: swipe carousel ---------------- */
+
+/* Phones and tablets (see useDeckMode): the viewport is a native
+   scroll-snap carousel — real momentum, no JS driving the scroll. */
+.pq-show-swipe .pq-show-viewport {
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  align-items: flex-start;
+}
+
+.pq-show-swipe .pq-show-viewport::-webkit-scrollbar {
+  display: none;
+}
+
+.pq-show-swipe .pq-show-track {
+  transform: none !important;
+}
+
+.pq-show-swipe .pq-show-panel {
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+/* Dots: 32px tap targets around the same 10px visual dot. */
+.pq-show-swipe .pq-show-dots {
+  gap: 0;
+  margin-right: -11px;
+}
+
+.pq-show-swipe .pq-show-dot,
+.pq-show-swipe .pq-show-dot-active {
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: none;
+  transform: none;
+  position: relative;
+}
+
+.pq-show-swipe .pq-show-dot::before {
+  content: "";
+  position: absolute;
+  inset: 11px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+
+.pq-show-swipe .pq-show-dot-active::before {
+  background: linear-gradient(90.21deg, #aa367c -5.91%, #4a2fbd 111.58%);
+  border-color: transparent;
+  transform: scale(1.25);
+}
+
 /* ----------------------------- Mobile ---------------------------- */
 
 @media (max-width: 899px) {
@@ -310,23 +367,9 @@
     padding: 70px 0 30px;
   }
 
-  .pq-show-viewport {
-    overflow: visible;
-  }
-
-  .pq-show-track {
-    flex-direction: column;
-    gap: 56px;
-    transform: none !important;
-  }
-
   .pq-show-panel {
-    width: 100%;
-    max-width: none;
-    margin-right: 0;
     grid-template-columns: 1fr;
     gap: 20px;
-    padding: 0 6vw;
   }
 
   .pq-show-media img {
@@ -334,6 +377,6 @@
   }
 
   .pq-show-footer {
-    display: none;
+    gap: 12px;
   }
 }

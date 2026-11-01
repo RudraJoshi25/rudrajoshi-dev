@@ -11,8 +11,10 @@ import "./Deck.css";
  * (Projects uses this to step horizontally through panels before the deck
  * is allowed to move on).
  *
- * Below 900px the deck steps aside entirely: sections render in normal
+ * Without deck mode (narrow screens, touch-first devices, reduced motion —
+ * see useDeckMode) the deck steps aside entirely: sections render in normal
  * flow with native scrolling, because scroll-hijacking on touch is misery.
+ * Touch laptops keep the deck (their primary pointer is fine) and get swipes.
  */
 
 const nestedHandlers = {};
@@ -36,15 +38,23 @@ export function goToSection(id) {
 }
 
 const WHEEL_THRESHOLD = 45;
+const SWIPE_THRESHOLD = 50;
 
-export const Deck = ({ sections }) => {
+/* A section's own scroll box (e.g. a long skill list) keeps the gesture
+   until it has hit its end in that direction. */
+const scrollerAtEnd = (scroller) => ({
+  up: scroller.scrollTop <= 0,
+  down: scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 1,
+  overflows: scroller.scrollHeight > scroller.clientHeight + 1,
+});
+const scrollerKeeps = (ends, delta) =>
+  ends.overflows && ((delta > 0 && !ends.down) || (delta < 0 && !ends.up));
+
+export const Deck = ({ sections, deckMode }) => {
   const rootRef = useRef(null);
   const indexRef = useRef(0);
   const lockRef = useRef(false);
   const accRef = useRef(0);
-  const deckMode = useRef(
-    typeof window !== "undefined" && window.innerWidth >= 900
-  ).current;
 
   const announce = useCallback(
     (i) =>
@@ -88,7 +98,7 @@ export const Deck = ({ sections }) => {
     [sections, announce]
   );
 
-  /* Wheel + keyboard drive the deck (desktop only). */
+  /* Wheel, keyboard and swipes drive the deck (deck mode only). */
   useEffect(() => {
     if (!deckMode) return;
 
@@ -111,12 +121,7 @@ export const Deck = ({ sections }) => {
       /* Nor inside a section's own scrollable box (e.g. a long skill list)
          until it has hit its own end. */
       const scroller = e.target.closest?.(".pq-deck-scroll");
-      if (scroller) {
-        const atTop = scroller.scrollTop <= 0;
-        const atEnd = scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 1;
-        const overflows = scroller.scrollHeight > scroller.clientHeight + 1;
-        if (overflows && ((e.deltaY > 0 && !atEnd) || (e.deltaY < 0 && !atTop))) return;
-      }
+      if (scroller && scrollerKeeps(scrollerAtEnd(scroller), e.deltaY)) return;
 
       e.preventDefault();
       if (lockRef.current) return;
@@ -138,11 +143,53 @@ export const Deck = ({ sections }) => {
       }
     };
 
+    /* Swipes (touch laptops). Scroller ends are read at touchstart, so a
+       swipe that merely scrolls a list to its end doesn't also move the deck. */
+    let touch = null;
+    const onTouchStart = (e) => {
+      if (e.touches.length !== 1 || e.target.closest?.(".pq-drawer")) {
+        touch = null;
+        return;
+      }
+      const scroller = e.target.closest?.(".pq-deck-scroll");
+      touch = {
+        x: e.touches[0].clientX,
+        y: e.touches[0].clientY,
+        ends: scroller && scrollerAtEnd(scroller),
+      };
+    };
+    const onTouchEnd = (e) => {
+      if (!touch) return;
+      const t = e.changedTouches[0];
+      const dx = touch.x - t.clientX;
+      const dy = touch.y - t.clientY;
+      const start = touch;
+      touch = null;
+      if (lockRef.current) return;
+      if (Math.abs(dy) >= SWIPE_THRESHOLD && Math.abs(dy) > Math.abs(dx)) {
+        if (start.ends && scrollerKeeps(start.ends, dy)) return;
+        step(dy > 0 ? 1 : -1, { x: start.x, y: start.y });
+      } else if (Math.abs(dx) >= SWIPE_THRESHOLD) {
+        /* Sideways swipe only steps a section's nested panels (Projects). */
+        const id = sections[indexRef.current].id;
+        if (nestedHandlers[id]?.(dx > 0 ? 1 : -1, { x: start.x, y: start.y })) {
+          lockRef.current = true;
+          window.setTimeout(() => {
+            lockRef.current = false;
+          }, 800);
+        }
+      }
+    };
+
     window.addEventListener("wheel", onWheel, { passive: false });
     window.addEventListener("keydown", onKey);
+    window.addEventListener("touchstart", onTouchStart, { passive: true });
+    window.addEventListener("touchend", onTouchEnd);
     return () => {
       window.removeEventListener("wheel", onWheel);
       window.removeEventListener("keydown", onKey);
+      window.removeEventListener("touchstart", onTouchStart);
+      window.removeEventListener("touchend", onTouchEnd);
     };
   }, [deckMode, sections, goTo]);
 
@@ -162,9 +209,11 @@ export const Deck = ({ sections }) => {
     return () => window.removeEventListener("pq:deck-goto", onGoto);
   }, [deckMode, sections, goTo]);
 
-  /* Tell everyone who's on stage at mount. */
+  /* Tell everyone who's on stage. This re-runs whenever App re-renders
+     (e.g. the Loader finishing), so it must announce the CURRENT section,
+     never reset to home after the visitor has already moved. */
   useEffect(() => {
-    announce(0);
+    announce(indexRef.current);
   }, [announce]);
 
   return (

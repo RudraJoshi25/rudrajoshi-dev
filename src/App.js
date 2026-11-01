@@ -11,9 +11,11 @@ import { AskAI } from "./components/AskAI";
 import { Loader } from "./components/Loader";
 import { Cursor } from "./components/Cursor";
 import { Deck } from "./components/Deck";
+import { useDeckMode } from "./lib/motion";
 
 function App() {
   const [ready, setReady] = useState(false);
+  const deckMode = useDeckMode();
 
   return (
     <div className="App">
@@ -21,6 +23,8 @@ function App() {
       <Cursor />
       <NavBar />
       <Deck
+        key={deckMode ? "deck" : "flow"}
+        deckMode={deckMode}
         sections={[
           { id: "home", node: <Banner ready={ready} /> },
           { id: "skills", node: <Skills /> },
