@@ -358,6 +358,9 @@
 .pq-show-swipe .pq-show-panel {
   scroll-snap-align: start;
   scroll-snap-stop: always;
+  /* Panels share the tallest one's height; keep content at the top
+     instead of spreading the spare height between grid rows. */
+  align-content: start;
 }
 
 /* Dots: 32px tap targets around the same 10px visual dot. */
