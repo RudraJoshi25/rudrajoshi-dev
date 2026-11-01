@@ -209,6 +209,28 @@ export const Deck = ({ sections, deckMode }) => {
     return () => window.removeEventListener("pq:deck-goto", onGoto);
   }, [deckMode, sections, goTo]);
 
+  /* Scroll mode: whichever section crosses the middle of the screen is
+     "on stage" — the same announcement the deck makes, so the nav and the
+     AI drawer follow along while scrolling. */
+  useEffect(() => {
+    if (deckMode) return;
+    const els = [...rootRef.current.querySelectorAll(":scope > .pq-deck-sec")];
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const i = els.indexOf(entry.target);
+          if (i === indexRef.current) return;
+          indexRef.current = i;
+          announce(i);
+        });
+      },
+      { rootMargin: "-50% 0px -50% 0px" }
+    );
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, [deckMode, announce]);
+
   /* Tell everyone who's on stage. This re-runs whenever App re-renders
      (e.g. the Loader finishing), so it must announce the CURRENT section,
      never reset to home after the visitor has already moved. */

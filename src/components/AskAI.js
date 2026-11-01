@@ -39,8 +39,6 @@ const PROMPTS_BY_SECTION = {
   ],
 };
 
-const SECTION_IDS = ["home", "skills", "projects", "connect"];
-
 const CITE_RE = /\[\[cite:([0-9,\s]+)\]\]/g;
 
 /* After this long with no answer, assume Render is cold-starting. */
@@ -116,30 +114,15 @@ export const AskAI = () => {
   }, []);
 
   /* ---------------------------------------------------------------- *
-   * Track the section on stage to pick relevant quick prompts.
-   * Desktop: the deck announces it. Mobile: fall back to scroll math.
+   * Track the section on stage to pick relevant quick prompts. The deck
+   * announces it in both modes (in scroll mode as sections cross mid-screen).
    * ---------------------------------------------------------------- */
   useEffect(() => {
     const onDeckActive = (e) => {
       if (e?.detail?.id) setActiveSection(e.detail.id);
     };
     window.addEventListener("pq:deck-active", onDeckActive);
-
-    const onScroll = () => {
-      const mid = window.innerHeight / 2;
-      let current = "home";
-      for (const id of SECTION_IDS) {
-        const el = document.getElementById(id);
-        if (el && el.getBoundingClientRect().top <= mid) current = id;
-      }
-      setActiveSection(current);
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-
-    return () => {
-      window.removeEventListener("pq:deck-active", onDeckActive);
-      window.removeEventListener("scroll", onScroll);
-    };
+    return () => window.removeEventListener("pq:deck-active", onDeckActive);
   }, []);
 
   useEffect(() => {

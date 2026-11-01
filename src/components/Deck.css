@@ -74,6 +74,8 @@
 
 /* ------------- Mobile fallback: normal document flow ------------- */
 
+/* Jumps land below the fixed navbar (NavBar keeps --pq-nav-h current). */
 .pq-deck-flow .pq-deck-sec > section {
+  scroll-margin-top: var(--pq-nav-h, 72px);
   min-height: 100vh;
 }
