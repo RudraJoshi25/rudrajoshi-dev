@@ -1,4 +1,4 @@
-import { useSyncExternalStore } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -32,5 +32,41 @@ const subscribe = (onChange) => {
 /** Live deck/scroll mode. App keys the Deck on it, so a flip remounts the
  *  sections cleanly instead of leaving deck transforms on scroll-mode DOM. */
 export const useDeckMode = () => useSyncExternalStore(subscribe, isDeckMode, () => false);
+
+/** A section's entrance, played once: when the deck puts it on stage, or in
+ *  scroll mode when its top passes 75% of the viewport. `build` returns a
+ *  timeline of from-tweens; it is built paused at mount so the content starts
+ *  hidden (no flash of visible-then-hidden). Pass null to skip a mode.
+ *  Reduced motion skips it entirely — content just shows. */
+export const useSectionReveal = (ref, id, build) => {
+  const deckMode = useDeckMode();
+  useEffect(() => {
+    if (!build || reducedMotion()) return;
+    let tl;
+    const ctx = gsap.context(() => {
+      tl = build(deckMode).pause();
+    }, ref);
+    const play = () => tl.play();
+
+    const onActive = (e) => {
+      if (e?.detail?.id === id) play();
+    };
+    window.addEventListener("pq:deck-active", onActive);
+
+    let st = null;
+    if (!deckMode) {
+      st = ScrollTrigger.create({ trigger: ref.current, start: "top 75%", once: true, onEnter: play });
+      /* Loaded or resized with the section already past its start. */
+      if (st.scroll() >= st.start) play();
+    }
+
+    return () => {
+      window.removeEventListener("pq:deck-active", onActive);
+      st?.kill();
+      ctx.revert();
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [deckMode, id]);
+};
 
 export { gsap, ScrollTrigger };

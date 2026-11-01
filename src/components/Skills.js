@@ -1,6 +1,6 @@
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
 import colorSharp from "../assets/img/color-sharp.png";
-import { gsap, ScrollTrigger, useDeckMode } from "../lib/motion";
+import { gsap, useSectionReveal } from "../lib/motion";
 import { openAskAI } from "./AskAI";
 import { Tether } from "./Tether";
 
@@ -13,42 +13,15 @@ const SKILLS = [
 
 export const Skills = () => {
   const rootRef = useRef(null);
-  const playedRef = useRef(false);
-  const deckMode = useDeckMode();
 
-  useEffect(() => {
-    /* The reveal runs once, the moment this section takes the stage
-       (deck event on desktop, viewport entry on mobile). */
-    const play = () => {
-      if (playedRef.current) return;
-      playedRef.current = true;
-
-      const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
-      tl.from(rootRef.current.querySelector(".pq-skills-head"), { y: 30, opacity: 0, duration: 0.5 });
-      /* Reveal on Y, not X — the list is a scroll container, so anything
-         translated sideways gets clipped at its edge. */
-      tl.from(rootRef.current.querySelectorAll(".pq-skill-row"), { y: 26, opacity: 0, duration: 0.45, stagger: 0.14 }, 0.25);
-    };
-
-    const onActive = (e) => {
-      if (e?.detail?.id === "skills") play();
-    };
-    window.addEventListener("pq:deck-active", onActive);
-
-    let st = null;
-    if (!deckMode) {
-      st = ScrollTrigger.create({
-        trigger: rootRef.current,
-        start: "top 70%",
-        onEnter: play,
-      });
-    }
-
-    return () => {
-      window.removeEventListener("pq:deck-active", onActive);
-      st?.kill();
-    };
-  }, [deckMode]);
+  /* Reveal on Y, not X — the list is a scroll container, so anything
+     translated sideways gets clipped at its edge. */
+  useSectionReveal(rootRef, "skills", () =>
+    gsap
+      .timeline({ defaults: { ease: "power3.out" } })
+      .from(".pq-skills-head", { y: 30, opacity: 0, duration: 0.5 })
+      .from(".pq-skill-row", { y: 26, opacity: 0, duration: 0.45, stagger: 0.14 }, 0.25)
+  );
 
   return (
     <section className="skill" id="skills" ref={rootRef}>

@@ -1,42 +1,22 @@
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
 import { Container, Row, Col } from "react-bootstrap";
 import contactImg from "../assets/img/contact-img.svg";
-import { gsap, ScrollTrigger, useDeckMode } from "../lib/motion";
+import { gsap, useSectionReveal } from "../lib/motion";
 import { Tether } from "./Tether";
 import { CONTACT_EMAIL } from "../siteConfig";
 
 export const Contact = () => {
   const rootRef = useRef(null);
-  const playedRef = useRef(false);
-  const deckMode = useDeckMode();
 
-  useEffect(() => {
-    const play = () => {
-      if (playedRef.current) return;
-      playedRef.current = true;
-      gsap.fromTo(".pq-contact-img",
-        { x: -60, opacity: 0 },
-        { x: 0, opacity: 1, duration: 0.7, ease: "power3.out" });
-      gsap.fromTo(".pq-contact-form",
-        { x: 60, opacity: 0 },
-        { x: 0, opacity: 1, duration: 0.7, ease: "power3.out" });
-    };
-
-    const onActive = (e) => {
-      if (e?.detail?.id === "connect") play();
-    };
-    window.addEventListener("pq:deck-active", onActive);
-
-    let st = null;
-    if (!deckMode) {
-      st = ScrollTrigger.create({ trigger: rootRef.current, start: "top 70%", onEnter: play });
-    }
-
-    return () => {
-      window.removeEventListener("pq:deck-active", onActive);
-      st?.kill();
-    };
-  }, [deckMode]);
+  /* Desktop slides the two columns in from the sides; stacked on a phone,
+     a sideways slide would overflow the page, so it rises instead. */
+  useSectionReveal(rootRef, "connect", (deckMode) => {
+    const from = (dx) => (deckMode ? { x: dx, opacity: 0 } : { y: 40, opacity: 0 });
+    return gsap
+      .timeline({ defaults: { duration: 0.7, ease: "power3.out" } })
+      .from(".pq-contact-img", from(-60))
+      .from(".pq-contact-form", from(60), 0);
+  });
 
   return (
     <section className="contact" id="connect" ref={rootRef}>

@@ -3,7 +3,7 @@ import { Activity, ChatQuote, FileEarmarkText, GraphUp, HeartPulse, JournalText 
 import { ProjectTile } from "./ProjectTile";
 import { openAskAI } from "./AskAI";
 import { registerNested } from "./Deck";
-import { gsap, reducedMotion, useDeckMode } from "../lib/motion";
+import { gsap, reducedMotion, useDeckMode, useSectionReveal } from "../lib/motion";
 import "./Projects.css";
 
 const PANELS = {
@@ -122,6 +122,20 @@ export const Projects = () => {
   tabRef.current = activeTab;
 
   const deckMode = useDeckMode();
+
+  /* Scroll mode entrance (the deck's slide is the desktop entrance). */
+  useSectionReveal(
+    rootRef,
+    "projects",
+    deckMode
+      ? null
+      : () =>
+          gsap
+            .timeline({ defaults: { ease: "power3.out" } })
+            .from(".pq-show-head > *", { y: 30, opacity: 0, duration: 0.5, stagger: 0.1 })
+            .from(".pq-show-viewport", { y: 30, opacity: 0, duration: 0.6 }, 0.2)
+            .from(".pq-show-footer", { opacity: 0, duration: 0.4 }, 0.45)
+  );
 
   const revealPanel = (i, delay) => {
     const panel = trackRef.current?.children[i];
