@@ -303,6 +303,26 @@ nav.navbar .navbar-toggler[aria-expanded="true"] .navbar-toggler-icon {
   border-right: 0.08em solid #666;
 }
 
+.pq-rotate-ghost {
+  display: none;
+}
+
+/* Scroll mode: stack the typing text over invisible copies of every phrase
+   so the heading keeps the largest phrase's size while it types. */
+.pq-deck-flow .pq-rotate {
+  display: inline-grid;
+  max-width: 100%;
+}
+
+.pq-deck-flow .pq-rotate > * {
+  grid-area: 1 / 1;
+}
+
+.pq-deck-flow .pq-rotate-ghost {
+  display: inline;
+  visibility: hidden;
+}
+
 /************ Skills Css ************/
 .skill {
   padding: 0 0 50px 0;
