@@ -94,8 +94,10 @@
   margin: -3px 0 0 -3px;
 }
 
-.pq-logo:hover .pq-logo-orbit {
-  animation-duration: 4s;
+@media (hover: hover) and (pointer: fine) {
+  .pq-logo:hover .pq-logo-orbit {
+    animation-duration: 4s;
+  }
 }
 
 .pq-logo-word {
@@ -132,9 +134,11 @@ nav.navbar .navbar-brand {
   align-items: center;
 }
 
-nav.navbar .navbar-brand:hover .pq-logo-word {
-  color: #c98fd8;
-  transition: color 0.25s ease;
+@media (hover: hover) and (pointer: fine) {
+  nav.navbar .navbar-brand:hover .pq-logo-word {
+    color: #c98fd8;
+    transition: color 0.25s ease;
+  }
 }
 
 @media (max-width: 767px) {

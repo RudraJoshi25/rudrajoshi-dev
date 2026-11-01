@@ -60,8 +60,10 @@
   transition: color 0.25s ease, background 0.25s ease;
 }
 
-.pq-show-tab:hover {
-  color: #fff;
+@media (hover: hover) and (pointer: fine) {
+  .pq-show-tab:hover {
+    color: #fff;
+  }
 }
 
 .pq-show-tab-active {
@@ -258,10 +260,12 @@
   transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
-.pq-show-cta:hover {
-  color: #fff;
-  transform: translateY(-2px);
-  box-shadow: 0 14px 34px rgba(170, 54, 124, 0.4);
+@media (hover: hover) and (pointer: fine) {
+  .pq-show-cta:hover {
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 14px 34px rgba(170, 54, 124, 0.4);
+  }
 }
 
 .pq-show-ask {
@@ -276,9 +280,11 @@
   transition: color 0.25s ease, border-color 0.25s ease;
 }
 
-.pq-show-ask:hover {
-  color: #fff;
-  border-color: rgba(200, 95, 160, 0.8);
+@media (hover: hover) and (pointer: fine) {
+  .pq-show-ask:hover {
+    color: #fff;
+    border-color: rgba(200, 95, 160, 0.8);
+  }
 }
 
 /* ---------------------------- Progress --------------------------- */

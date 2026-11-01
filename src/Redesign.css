@@ -85,10 +85,12 @@
   will-change: transform, opacity;
 }
 
-.pq-skill-row:hover {
-  border-color: rgba(170, 54, 124, 0.55);
-  background: rgba(255, 255, 255, 0.055);
-  transform: translateX(6px);
+@media (hover: hover) and (pointer: fine) {
+  .pq-skill-row:hover {
+    border-color: rgba(170, 54, 124, 0.55);
+    background: rgba(255, 255, 255, 0.055);
+    transform: translateX(6px);
+  }
 }
 
 .pq-skill-row h3 {
@@ -115,5 +117,23 @@
   .pq-skills-inner {
     min-height: 0;
     padding: 70px 0 40px;
+  }
+}
+
+/* Touch: hover styles are fine-pointer only (they stick after a tap), so
+   taps get a brief press instead. */
+@media (hover: none) {
+  .pq-show-cta:active,
+  .pq-show-ask:active,
+  .pq-show-tab:active,
+  .pq-show-media:active,
+  .pq-skill-row:active,
+  .pq-prompt:active,
+  .pq-email-btn:active,
+  .social-icon a:active,
+  .navbar-text button:active,
+  .banner button:active {
+    opacity: 0.7;
+    transition: opacity 0.05s;
   }
 }
