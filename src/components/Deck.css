@@ -78,4 +78,5 @@
 .pq-deck-flow .pq-deck-sec > section {
   scroll-margin-top: var(--pq-nav-h, 72px);
   min-height: 100vh;
+  min-height: 100svh;
 }
