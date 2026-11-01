@@ -1,8 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import healthechoImg from "../assets/img/healthecho-hero.jpg";
-import personaqueryImg from "../assets/img/personaquery.png";
-import drlImg from "../assets/img/Deep_Reinforcement_Learning.jpg";
-import chairImg from "../assets/img/CognitiveChair.jpg";
+import { Activity, ChatQuote, FileEarmarkText, GraphUp, HeartPulse, JournalText } from "react-bootstrap-icons";
+import { ProjectTile } from "./ProjectTile";
 import { openAskAI } from "./AskAI";
 import { registerNested } from "./Deck";
 import { gsap, reducedMotion, useDeckMode } from "../lib/motion";
@@ -12,22 +10,32 @@ const PANELS = {
   projects: [
     {
       title: "HealthEcho",
-      tag: "LLM + Full-stack",
       description:
         "Symptom-analysis chatbot: describe symptoms in plain text and get brief health advice from a hosted LLM. A Next.js 15 frontend (TypeScript, Tailwind) posts to an Express.js backend that calls Together AI's Mixtral-8x7B-Instruct.",
       stack: ["Next.js 15", "Express.js", "Together AI · Mixtral", "TypeScript + Tailwind"],
-      imgUrl: healthechoImg,
+      tile: {
+        icon: HeartPulse,
+        label: "Project 01",
+        artifact: "POST /api/analyze/symptoms",
+        sub: "Next.js · Express · Mixtral-8x7B",
+      },
       url: "https://healthecho.vercel.app/",
       cta: "Visit site",
       askPrompt: "Tell me about HealthEcho — what was the hardest part to build?",
     },
     {
       title: "PersonaQuery",
-      tag: "RAG + LLM",
       description:
         "A RAG-grounded AI twin that answers questions about me with citations from my resume, paper and patent. Qwen3.8-27B on Groq with hybrid BM25 + vector retrieval; scores 94.4% (17/18) on my golden-set eval. You're on the site it lives in — the PQ orb in the corner is this project.",
       stack: ["Qwen3.8-27B on Groq", "Hybrid BM25 + vector", "Cited answers", "FastAPI"],
-      imgUrl: personaqueryImg,
+      tile: {
+        icon: ChatQuote,
+        label: "Project 02",
+        artifact: "Rudra built a RAG service with hybrid retrieval",
+        cite: "1",
+        long: true,
+        sub: "Qwen3.8-27B · BM25 + dense · ColBERT",
+      },
       url: null,
       cta: "Try it right here",
       onCta: () => openAskAI("What makes PersonaQuery's retrieval pipeline interesting?"),
@@ -35,22 +43,30 @@ const PANELS = {
     },
     {
       title: "Deep Reinforcement Learning",
-      tag: "Research",
       description:
         "Benchmarked PPO, SAC and TD3 across OpenAI Gym and MuJoCo environments — reward convergence, stability and sample efficiency across seeds.",
       stack: ["PPO / SAC / TD3", "OpenAI Gym", "MuJoCo", "PyTorch"],
-      imgUrl: drlImg,
+      tile: {
+        icon: GraphUp,
+        label: "Project 03",
+        artifact: "PPO · SAC · TD3",
+        sub: "OpenAI Gym · MuJoCo",
+      },
       url: "https://github.com/RudraJoshi25/Deep-Reinforcement-Learning",
       cta: "View on GitHub",
       askPrompt: "What did the PPO vs SAC vs TD3 comparison actually find?",
     },
     {
       title: "Cognitive Chair",
-      tag: "BCI Hardware",
       description:
         "Brain-controlled wheelchair for paraplegic and quadriplegic users, driven by EEG and EOG signals. Published at IEEE.",
       stack: ["EEG / EOG", "Signal processing", "Embedded", "Assistive tech"],
-      imgUrl: chairImg,
+      tile: {
+        icon: Activity,
+        label: "Project 04",
+        artifact: "EEG · EOG → control",
+        sub: "Brain-sensing wheelchair",
+      },
       url: "https://ieeexplore.ieee.org/document/10065338",
       cta: "Read the paper",
       askPrompt: "Explain the Cognitive Chair project and how the EEG/EOG control works.",
@@ -59,23 +75,30 @@ const PANELS = {
   publications: [
     {
       title: "Cognitive Chair — IEEE Research Paper",
-      tag: "Publication",
       description:
         "Cognitive-Chair: AI based advanced Brain Sensing Wheelchair for Paraplegic/Quadriplegic people. A wheelchair controlled through EEG and EOG signals. Won the Best Paper Award at AIST-2022 and is published in IEEE Xplore.",
       stack: ["IEEE Xplore", "EEG / EOG", "Best Paper, AIST-2022"],
-      imgUrl: chairImg,
+      tile: {
+        icon: JournalText,
+        label: "Paper",
+        artifact: "IEEE Xplore 10065338",
+        sub: "AIST 2022 · Best Paper · co-author",
+      },
       url: "https://ieeexplore.ieee.org/document/10065338",
       cta: "Read on IEEE Xplore",
       askPrompt: "Summarise the Cognitive Chair research paper — what does it propose?",
     },
     {
       title: "Patent Application",
-      tag: "Intellectual Property",
       description:
         "Indian patent application 202211058943 A, 'Intelligent Face Recognition System using Deep Recurrent Neural Network'. Filed 15 Oct 2022 and published in Patent Office Journal 42/2022 on 21 Oct 2022.",
       stack: ["Indian patent", "Published application", "IN 202211058943 A"],
-      imgUrl: null,
-      plateText: "IN 202211058943 A",
+      tile: {
+        icon: FileEarmarkText,
+        label: "Patent",
+        artifact: "IN 202211058943 A",
+        sub: "Filed 15 Oct 2022 · Published 21 Oct 2022",
+      },
       url: null,
       cta: null,
       askPrompt: "Explain the patent application in plain English — what does it claim?",
@@ -155,13 +178,14 @@ export const Projects = () => {
           const i = panels.indexOf(entry.target);
           if (i === indexRef.current) return;
           if (entry.intersectionRatio < 0.6) {
-            if (!reducedMotion()) gsap.set(entry.target.querySelectorAll(".pq-show-info > *"), { opacity: 0 });
+            if (!reducedMotion()) gsap.set(entry.target.querySelectorAll(".pq-show-info > *, .pq-tile"), { opacity: 0 });
             return;
           }
           indexRef.current = i;
           setPanelIndex(i);
           showProgress(i, false);
           revealPanel(i, 0.05);
+          if (!reducedMotion()) gsap.to(entry.target.querySelector(".pq-tile"), { opacity: 1, duration: 0.4, ease: "power1.out" });
         });
       },
       { root: viewportRef.current, threshold: [0.02, 0.6] }
@@ -268,12 +292,7 @@ export const Projects = () => {
                   }}
                   aria-label={p.url ? `Open ${p.title}` : p.title}
                 >
-                  {p.imgUrl ? (
-                    <img src={p.imgUrl} alt={p.title} loading="lazy" />
-                  ) : (
-                    <div className="pq-show-plate">{p.plateText}</div>
-                  )}
-                  <span className="pq-show-tag">{p.tag}</span>
+                  <ProjectTile {...p.tile} />
                 </div>
 
                 <div className="pq-show-info">
