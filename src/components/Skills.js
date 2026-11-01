@@ -20,7 +20,15 @@ export const Skills = () => {
     gsap
       .timeline({ defaults: { ease: "power3.out" } })
       .from(".pq-skills-head", { y: 30, opacity: 0, duration: 0.5 })
-      .from(".pq-skill-row", { y: 26, opacity: 0, duration: 0.45, stagger: 0.14 }, 0.25)
+      /* fromTo: the rows' CSS transform transition would otherwise skew the
+         end value GSAP reads, leaving them parked 26px low. clearProps hands
+         transform back to CSS so the desktop hover lift works. */
+      .fromTo(
+        ".pq-skill-row",
+        { y: 26, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.45, stagger: 0.14, clearProps: "transform" },
+        0.25
+      )
   );
 
   return (
