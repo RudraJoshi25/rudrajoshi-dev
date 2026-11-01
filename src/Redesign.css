@@ -137,3 +137,51 @@
     transition: opacity 0.05s;
   }
 }
+
+/* Touch: every control is at least a 44x44 tap target. Desktop with a
+   mouse keeps its tighter sizes. */
+@media (pointer: coarse) {
+  .banner button,
+  .pq-show-tab,
+  .pq-show-ask,
+  .pq-prompt {
+    min-height: 44px;
+  }
+
+  nav.navbar .navbar-nav .nav-link.navbar-link {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  nav.navbar .navbar-toggler,
+  .pq-ghost-btn,
+  .pq-send {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .social-icon a {
+    width: 44px;
+    height: 44px;
+  }
+
+  /* Carousel dots: same 10px visual dot, 44px pad around it. */
+  .pq-show-swipe .pq-show-footer .pq-show-dots {
+    margin-right: -17px;
+  }
+
+  .pq-show-swipe .pq-show-dots .pq-show-dot {
+    width: 44px;
+    height: 44px;
+  }
+
+  .pq-show-swipe .pq-show-dots .pq-show-dot::before {
+    inset: 17px;
+  }
+
+  /* Input fills the bar's height so the whole pill row focuses it. */
+  .pq-inputbar input {
+    align-self: stretch;
+  }
+}
