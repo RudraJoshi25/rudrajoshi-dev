@@ -93,6 +93,10 @@ nav.navbar.scrolled {
   padding: 0px 0;
   background-color: #121212;
 }
+/* Open mobile menu: solid backing so links never sit over the hero. */
+nav.navbar.pq-menu-open {
+  background-color: rgba(18, 18, 18, 0.96);
+}
 nav.navbar a.navbar-brand {
     width: 9%;
 }

@@ -66,7 +66,7 @@ export const NavBar = () => {
   return (
     <Navbar
       expand="md"
-      className={scrolled ? "scrolled" : ""}
+      className={[scrolled && "scrolled", expanded && "pq-menu-open"].filter(Boolean).join(" ")}
       ref={navRef}
       expanded={expanded}
       onToggle={setExpanded}
