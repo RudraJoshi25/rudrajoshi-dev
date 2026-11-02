@@ -61,10 +61,8 @@
   transition: transform 0.25s ease;
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .pq-launcher:hover {
-    transform: scale(1.06);
-  }
+.pq-launcher:hover {
+  transform: scale(1.06);
 }
 
 .pq-launcher:active {
@@ -321,11 +319,9 @@
   transition: color 0.2s ease, border-color 0.2s ease;
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .pq-ghost-btn:hover {
-    color: #fff;
-    border-color: rgba(255, 255, 255, 0.35);
-  }
+.pq-ghost-btn:hover {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.35);
 }
 
 /* ---------------------------------- Body ------------------------- */
@@ -416,11 +412,9 @@
   color: #fff;
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .pq-cite-link:hover {
-    background: var(--pq-accent);
-    border-color: transparent;
-  }
+.pq-cite-link:hover {
+  background: var(--pq-accent);
+  border-color: transparent;
 }
 
 /* ------------------------------- Sources ------------------------- */
@@ -487,10 +481,8 @@
   white-space: nowrap;
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .pq-source-jump:hover {
-    color: #fff;
-  }
+.pq-source-jump:hover {
+  color: #fff;
 }
 
 .pq-source-snip {
@@ -573,11 +565,9 @@
   transition: background 0.2s ease, border-color 0.2s ease;
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .pq-prompt:hover {
-    background: rgba(255, 255, 255, 0.12);
-    border-color: rgba(255, 255, 255, 0.3);
-  }
+.pq-prompt:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.3);
 }
 
 .pq-inputbar {
@@ -688,32 +678,14 @@
   color: #c85fa0;
 }
 
-/* ------------------------------- Touch --------------------------- */
-
-/* 16px stops iOS zooming the page when the input takes focus. The drawer
-   fits the visible area AskAI.js publishes while it is open, so the input
-   stays above the on-screen keyboard. */
-@media (pointer: coarse) {
-  .pq-inputbar input {
-    font-size: 16px;
-  }
-
-  .pq-drawer {
-    top: var(--pq-vv-top, 0px);
-    height: var(--pq-vv-h, 100%);
-  }
-}
-
 /* ------------------------------- Mobile -------------------------- */
 
 @media (max-width: 640px) {
   .pq-drawer {
     width: 100%;
     height: 88vh;
-    height: 88dvh;
-    max-height: var(--pq-vv-h, none);
     top: auto;
-    bottom: var(--pq-kb, 0px);
+    bottom: 0;
     border-left: none;
     border-top: 1px solid var(--pq-line);
     border-radius: 20px 20px 0 0;

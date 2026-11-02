@@ -39,6 +39,8 @@ const PROMPTS_BY_SECTION = {
   ],
 };
 
+const SECTION_IDS = ["home", "skills", "projects", "connect"];
+
 const CITE_RE = /\[\[cite:([0-9,\s]+)\]\]/g;
 
 /* After this long with no answer, assume Render is cold-starting. */
@@ -114,15 +116,30 @@ export const AskAI = () => {
   }, []);
 
   /* ---------------------------------------------------------------- *
-   * Track the section on stage to pick relevant quick prompts. The deck
-   * announces it in both modes (in scroll mode as sections cross mid-screen).
+   * Track the section on stage to pick relevant quick prompts.
+   * Desktop: the deck announces it. Mobile: fall back to scroll math.
    * ---------------------------------------------------------------- */
   useEffect(() => {
     const onDeckActive = (e) => {
       if (e?.detail?.id) setActiveSection(e.detail.id);
     };
     window.addEventListener("pq:deck-active", onDeckActive);
-    return () => window.removeEventListener("pq:deck-active", onDeckActive);
+
+    const onScroll = () => {
+      const mid = window.innerHeight / 2;
+      let current = "home";
+      for (const id of SECTION_IDS) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= mid) current = id;
+      }
+      setActiveSection(current);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+
+    return () => {
+      window.removeEventListener("pq:deck-active", onDeckActive);
+      window.removeEventListener("scroll", onScroll);
+    };
   }, []);
 
   useEffect(() => {
@@ -142,31 +159,6 @@ export const AskAI = () => {
     if (prefill) setInput(prefill);
     window.setTimeout(() => inputRef.current?.focus(), 260);
   }, []);
-
-  /* ---------------------------------------------------------------- *
-   * Touch keyboards (iOS, and Chrome since 108) shrink only the visual
-   * viewport, so a drawer anchored to the layout viewport ends up behind
-   * the keyboard. While open, publish the visible area for the CSS to fit
-   * the drawer into. Touch only — desktop never sets these.
-   * ---------------------------------------------------------------- */
-  useEffect(() => {
-    const vv = window.visualViewport;
-    if (!open || !vv || !window.matchMedia("(pointer: coarse)").matches) return;
-    const root = document.documentElement.style;
-    const fit = () => {
-      root.setProperty("--pq-vv-top", `${vv.offsetTop}px`);
-      root.setProperty("--pq-vv-h", `${vv.height}px`);
-      root.setProperty("--pq-kb", `${Math.max(0, window.innerHeight - vv.height - vv.offsetTop)}px`);
-    };
-    fit();
-    vv.addEventListener("resize", fit);
-    vv.addEventListener("scroll", fit);
-    return () => {
-      vv.removeEventListener("resize", fit);
-      vv.removeEventListener("scroll", fit);
-      ["--pq-vv-top", "--pq-vv-h", "--pq-kb"].forEach((v) => root.removeProperty(v));
-    };
-  }, [open]);
 
   /* ---------------------------------------------------------------- *
    * Other components open the drawer by firing a window event, which

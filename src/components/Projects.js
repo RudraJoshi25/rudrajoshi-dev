@@ -1,41 +1,33 @@
 import { useEffect, useRef, useState } from "react";
-import { Activity, ChatQuote, FileEarmarkText, GraphUp, HeartPulse, JournalText } from "react-bootstrap-icons";
-import { ProjectTile } from "./ProjectTile";
+import healthechoImg from "../assets/img/healthecho-hero.jpg";
+import personaqueryImg from "../assets/img/personaquery.png";
+import drlImg from "../assets/img/Deep_Reinforcement_Learning.jpg";
+import chairImg from "../assets/img/CognitiveChair.jpg";
 import { openAskAI } from "./AskAI";
 import { registerNested } from "./Deck";
-import { gsap, reducedMotion, useDeckMode, useSectionReveal } from "../lib/motion";
+import { gsap } from "../lib/motion";
 import "./Projects.css";
 
 const PANELS = {
   projects: [
     {
       title: "HealthEcho",
+      tag: "ML + Real-time",
       description:
-        "Symptom-analysis chatbot: describe symptoms in plain text and get brief health advice from a hosted LLM. A Next.js 15 frontend (TypeScript, Tailwind) posts to an Express.js backend that calls Together AI's Mixtral-8x7B-Instruct.",
-      stack: ["Next.js 15", "Express.js", "Together AI · Mixtral", "TypeScript + Tailwind"],
-      tile: {
-        icon: HeartPulse,
-        label: "Project 01",
-        artifact: "POST /api/analyze/symptoms",
-        sub: "Next.js · Express · Mixtral-8x7B",
-      },
+        "Real-time dashboard for wearable health monitoring. FastAPI backend with ML models doing data filtering, anomaly detection and alert generation for wellness tracking.",
+      stack: ["FastAPI", "ML models", "Anomaly detection", "Dashboards"],
+      imgUrl: healthechoImg,
       url: "https://healthecho.vercel.app/",
       cta: "Visit site",
       askPrompt: "Tell me about HealthEcho — what was the hardest part to build?",
     },
     {
       title: "PersonaQuery",
+      tag: "RAG + LLM",
       description:
         "A RAG-grounded AI twin that answers questions about me with citations from my resume, paper and patent. Qwen3.8-27B on Groq with hybrid BM25 + vector retrieval; scores 94.4% (17/18) on my golden-set eval. You're on the site it lives in — the PQ orb in the corner is this project.",
       stack: ["Qwen3.8-27B on Groq", "Hybrid BM25 + vector", "Cited answers", "FastAPI"],
-      tile: {
-        icon: ChatQuote,
-        label: "Project 02",
-        artifact: "Rudra built a RAG service with hybrid retrieval",
-        cite: "1",
-        long: true,
-        sub: "Qwen3.8-27B · BM25 + dense · ColBERT",
-      },
+      imgUrl: personaqueryImg,
       url: null,
       cta: "Try it right here",
       onCta: () => openAskAI("What makes PersonaQuery's retrieval pipeline interesting?"),
@@ -43,30 +35,22 @@ const PANELS = {
     },
     {
       title: "Deep Reinforcement Learning",
+      tag: "Research",
       description:
         "Benchmarked PPO, SAC and TD3 across OpenAI Gym and MuJoCo environments — reward convergence, stability and sample efficiency across seeds.",
       stack: ["PPO / SAC / TD3", "OpenAI Gym", "MuJoCo", "PyTorch"],
-      tile: {
-        icon: GraphUp,
-        label: "Project 03",
-        artifact: "PPO · SAC · TD3",
-        sub: "OpenAI Gym · MuJoCo",
-      },
+      imgUrl: drlImg,
       url: "https://github.com/RudraJoshi25/Deep-Reinforcement-Learning",
       cta: "View on GitHub",
       askPrompt: "What did the PPO vs SAC vs TD3 comparison actually find?",
     },
     {
       title: "Cognitive Chair",
+      tag: "BCI Hardware",
       description:
         "Brain-controlled wheelchair for paraplegic and quadriplegic users, driven by EEG and EOG signals. Published at IEEE.",
       stack: ["EEG / EOG", "Signal processing", "Embedded", "Assistive tech"],
-      tile: {
-        icon: Activity,
-        label: "Project 04",
-        artifact: "EEG · EOG → control",
-        sub: "Brain-sensing wheelchair",
-      },
+      imgUrl: chairImg,
       url: "https://ieeexplore.ieee.org/document/10065338",
       cta: "Read the paper",
       askPrompt: "Explain the Cognitive Chair project and how the EEG/EOG control works.",
@@ -75,30 +59,22 @@ const PANELS = {
   publications: [
     {
       title: "Cognitive Chair — IEEE Research Paper",
+      tag: "Publication",
       description:
-        "Cognitive-Chair: AI based advanced Brain Sensing Wheelchair for Paraplegic/Quadriplegic people. A wheelchair controlled through EEG and EOG signals. Won the Best Paper Award at AIST-2022 and is published in IEEE Xplore.",
-      stack: ["IEEE Xplore", "EEG / EOG", "Best Paper, AIST-2022"],
-      tile: {
-        icon: JournalText,
-        label: "Paper",
-        artifact: "IEEE Xplore 10065338",
-        sub: "AIST 2022 · Best Paper · co-author",
-      },
+        "Peer-reviewed paper on the brain-controlled wheelchair: signal acquisition, EEG/EOG classification approach, and real-world trial results. Published in IEEE Xplore.",
+      stack: ["IEEE", "EEG / EOG", "Classification", "Trials"],
+      imgUrl: chairImg,
       url: "https://ieeexplore.ieee.org/document/10065338",
       cta: "Read on IEEE Xplore",
-      askPrompt: "Summarise the Cognitive Chair research paper — what does it propose?",
+      askPrompt: "Summarise the Cognitive Chair research paper — methodology and results.",
     },
     {
       title: "Patent Application",
+      tag: "Intellectual Property",
       description:
-        "Indian patent application 202211058943 A, 'Intelligent Face Recognition System using Deep Recurrent Neural Network'. Filed 15 Oct 2022 and published in Patent Office Journal 42/2022 on 21 Oct 2022.",
-      stack: ["Indian patent", "Published application", "IN 202211058943 A"],
-      tile: {
-        icon: FileEarmarkText,
-        label: "Patent",
-        artifact: "IN 202211058943 A",
-        sub: "Filed 15 Oct 2022 · Published 21 Oct 2022",
-      },
+        "Indian patent application 202211058943 A, building on the assistive-mobility work. Filed 15 Oct 2022 and published in Patent Office Journal 42/2022 on 21 Oct 2022. The AI has read the full document, so ask it for the plain-English version of what it claims.",
+      stack: ["Assistive tech", "Published application", "IN 202211058943 A"],
+      imgUrl: chairImg,
       url: null,
       cta: null,
       askPrompt: "Explain the patent application in plain English — what does it claim?",
@@ -121,49 +97,11 @@ export const Projects = () => {
   const indexRef = useRef(0);
   tabRef.current = activeTab;
 
-  const deckMode = useDeckMode();
-
-  /* Scroll mode entrance (the deck's slide is the desktop entrance). */
-  useSectionReveal(
-    rootRef,
-    "projects",
-    deckMode
-      ? null
-      : () =>
-          gsap
-            .timeline({ defaults: { ease: "power3.out" } })
-            .from(".pq-show-head > *", { y: 30, opacity: 0, duration: 0.5, stagger: 0.1 })
-            .from(".pq-show-viewport", { y: 30, opacity: 0, duration: 0.6 }, 0.2)
-            .from(".pq-show-footer", { opacity: 0, duration: 0.4 }, 0.45)
-  );
-
-  const revealPanel = (i, delay) => {
-    const panel = trackRef.current?.children[i];
-    if (!panel || reducedMotion()) return;
-    gsap.fromTo(
-      panel.querySelectorAll(".pq-show-info > *"),
-      { y: 22, opacity: 0 },
-      { y: 0, opacity: 1, duration: 0.5, stagger: 0.06, delay, ease: "power2.out" }
-    );
-  };
-
-  const showProgress = (i, instant) =>
-    gsap.to(".pq-show-progress-fill", {
-      scaleX: (i + 1) / PANELS[tabRef.current].length,
-      duration: instant ? 0 : 0.8,
-      ease: "power3.inOut",
-    });
+  const deckMode = useRef(
+    typeof window !== "undefined" && window.innerWidth >= 900
+  ).current;
 
   const slideTo = (i, instant = false) => {
-    /* Scroll mode: the viewport is a native scroll-snap carousel. Scroll it
-       and let the observer below sync dots, progress and the reveal. */
-    if (!deckMode) {
-      viewportRef.current?.scrollTo({
-        left: i * viewportRef.current.clientWidth,
-        behavior: instant || reducedMotion() ? "auto" : "smooth",
-      });
-      return;
-    }
     indexRef.current = i;
     setPanelIndex(i);
     const x = -i * (viewportRef.current?.clientWidth || 0);
@@ -171,43 +109,21 @@ export const Projects = () => {
       gsap.set(trackRef.current, { x });
     } else {
       gsap.to(trackRef.current, { x, duration: 0.8, ease: "power3.inOut" });
-      revealPanel(i, 0.35);
+      const panel = trackRef.current?.children[i];
+      if (panel) {
+        gsap.fromTo(
+          panel.querySelectorAll(".pq-show-info > *"),
+          { y: 22, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.5, stagger: 0.06, delay: 0.35, ease: "power2.out" }
+        );
+      }
     }
-    showProgress(i, instant);
+    gsap.to(".pq-show-progress-fill", {
+      scaleX: (i + 1) / PANELS[tabRef.current].length,
+      duration: instant ? 0 : 0.8,
+      ease: "power3.inOut",
+    });
   };
-
-  /* Scroll mode: whichever panel is mostly in the carousel is current.
-     Like the desktop slide, an incoming panel's text hides the moment it
-     starts entering and staggers back in once the panel has arrived. */
-  useEffect(() => {
-    if (deckMode) return;
-    indexRef.current = 0;
-    setPanelIndex(0);
-    showProgress(0, true);
-    const panels = [...trackRef.current.children];
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          const i = panels.indexOf(entry.target);
-          if (i === indexRef.current) return;
-          if (entry.intersectionRatio < 0.6) {
-            if (!reducedMotion()) gsap.set(entry.target.querySelectorAll(".pq-show-info > *, .pq-tile"), { opacity: 0 });
-            return;
-          }
-          indexRef.current = i;
-          setPanelIndex(i);
-          showProgress(i, false);
-          revealPanel(i, 0.05);
-          if (!reducedMotion()) gsap.to(entry.target.querySelector(".pq-tile"), { opacity: 1, duration: 0.4, ease: "power1.out" });
-        });
-      },
-      { root: viewportRef.current, threshold: [0.02, 0.6] }
-    );
-    panels.forEach((p) => io.observe(p));
-    return () => io.disconnect();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [deckMode, activeTab]);
 
   /* The deck offers us every wheel step while this section is on stage.
      We consume it — sliding one panel sideways — only when the pointer is
@@ -261,7 +177,7 @@ export const Projects = () => {
   const panels = PANELS[activeTab];
 
   return (
-    <section className={`pq-show${deckMode ? "" : " pq-show-swipe"}`} id="projects" ref={rootRef}>
+    <section className="pq-show" id="projects" ref={rootRef}>
       <div className="pq-show-head">
         <div className="pq-show-head-left">
           <span className="pq-kicker">02 &mdash; Work</span>
@@ -306,7 +222,8 @@ export const Projects = () => {
                   }}
                   aria-label={p.url ? `Open ${p.title}` : p.title}
                 >
-                  <ProjectTile {...p.tile} />
+                  <img src={p.imgUrl} alt={p.title} loading="lazy" />
+                  <span className="pq-show-tag">{p.tag}</span>
                 </div>
 
                 <div className="pq-show-info">
@@ -371,11 +288,7 @@ export const Projects = () => {
           ))}
         </div>
         <span className="pq-show-hint">
-          {deckMode ? (
-            <>Scroll over a panel to browse &mdash; scroll outside it to skip ahead</>
-          ) : (
-            "Swipe to browse"
-          )}
+          Scroll over a panel to browse &mdash; scroll outside it to skip ahead
         </span>
       </div>
     </section>

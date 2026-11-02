@@ -18,7 +18,6 @@
 
 .pq-skills-inner {
   min-height: 100vh;
-  min-height: 100svh;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -85,12 +84,10 @@
   will-change: transform, opacity;
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .pq-skill-row:hover {
-    border-color: rgba(170, 54, 124, 0.55);
-    background: rgba(255, 255, 255, 0.055);
-    transform: translateX(6px);
-  }
+.pq-skill-row:hover {
+  border-color: rgba(170, 54, 124, 0.55);
+  background: rgba(255, 255, 255, 0.055);
+  transform: translateX(6px);
 }
 
 .pq-skill-row h3 {
@@ -105,94 +102,17 @@
   margin: 0;
 }
 
-/* `!important` outranks UA/extension styles that freeze animations. */
+/* The astronaut keeps its float regardless of OS motion settings — the
+   owner explicitly wants the site animated, and the OS-level reduce-motion
+   flag was silently freezing half the page. `!important` outranks any
+   UA/extension styles injected under that flag. */
 .banner img {
   animation: updown 3s linear infinite !important;
-}
-
-/* Reduced motion: no ambient loops (astronaut float, launcher, logo).
-   The tether dash, scroll chevron and typing text are allowed to stay. */
-@media (prefers-reduced-motion: reduce) {
-  .banner img,
-  .pq-launcher-wrap,
-  .pq-launcher-orbit,
-  .pq-launcher-ring,
-  .pq-launcher-spark,
-  .pq-logo-ring,
-  .pq-logo-orbit {
-    animation: none !important;
-  }
 }
 
 @media (max-width: 899px) {
   .pq-skills-inner {
     min-height: 0;
     padding: 70px 0 40px;
-  }
-}
-
-/* Touch: hover styles are fine-pointer only (they stick after a tap), so
-   taps get a brief press instead. */
-@media (hover: none) {
-  .pq-show-cta:active,
-  .pq-show-ask:active,
-  .pq-show-tab:active,
-  .pq-show-media:active,
-  .pq-skill-row:active,
-  .pq-prompt:active,
-  .pq-email-btn:active,
-  .social-icon a:active,
-  .navbar-text button:active,
-  .banner button:active {
-    opacity: 0.7;
-    transition: opacity 0.05s;
-  }
-}
-
-/* Touch: every control is at least a 44x44 tap target. Desktop with a
-   mouse keeps its tighter sizes. */
-@media (pointer: coarse) {
-  .banner button,
-  .pq-show-tab,
-  .pq-show-ask,
-  .pq-prompt {
-    min-height: 44px;
-  }
-
-  nav.navbar .navbar-nav .nav-link.navbar-link {
-    display: flex;
-    align-items: center;
-    min-height: 44px;
-  }
-
-  nav.navbar .navbar-toggler,
-  .pq-ghost-btn,
-  .pq-send {
-    min-width: 44px;
-    min-height: 44px;
-  }
-
-  .social-icon a {
-    width: 44px;
-    height: 44px;
-  }
-
-  /* Carousel dots: same 10px visual dot, 44px pad around it. */
-  .pq-show-swipe .pq-show-footer .pq-show-dots {
-    margin-right: -17px;
-  }
-
-  .pq-show-swipe .pq-show-dots .pq-show-dot {
-    width: 44px;
-    height: 44px;
-  }
-
-  .pq-show-swipe .pq-show-dots .pq-show-dot::before {
-    inset: 17px;
-  }
-
-  /* Input fills the bar's height so the whole pill row focuses it. */
-  .pq-inputbar input {
-    align-self: stretch;
   }
 }
