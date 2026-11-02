@@ -6,7 +6,7 @@ import { openAskAI } from "./AskAI";
 import { goToSection } from "./Deck";
 import { ClickStars } from "./ClickStars";
 import { Tether } from "./Tether";
-import { gsap } from "../lib/motion";
+import { gsap, reducedMotion } from "../lib/motion";
 
 export const Banner = ({ ready = true }) => {
   const [loopNum, setLoopNum] = useState(0);
@@ -47,9 +47,9 @@ export const Banner = ({ ready = true }) => {
     }
   }
 
-  /* Entrance fires when the loader curtain lifts. */
+  /* Entrance fires when the loader curtain lifts; reduced motion skips it. */
   useEffect(() => {
-    if (!ready) return;
+    if (!ready || reducedMotion()) return;
     const ctx = gsap.context(() => {
       gsap
         .timeline({ defaults: { ease: "power3.out" } })

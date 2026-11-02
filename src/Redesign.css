@@ -105,12 +105,23 @@
   margin: 0;
 }
 
-/* The astronaut keeps its float regardless of OS motion settings — the
-   owner explicitly wants the site animated, and the OS-level reduce-motion
-   flag was silently freezing half the page. `!important` outranks any
-   UA/extension styles injected under that flag. */
+/* `!important` outranks UA/extension styles that freeze animations. */
 .banner img {
   animation: updown 3s linear infinite !important;
+}
+
+/* Reduced motion: no ambient loops (astronaut float, launcher, logo).
+   The tether dash, scroll chevron and typing text are allowed to stay. */
+@media (prefers-reduced-motion: reduce) {
+  .banner img,
+  .pq-launcher-wrap,
+  .pq-launcher-orbit,
+  .pq-launcher-ring,
+  .pq-launcher-spark,
+  .pq-logo-ring,
+  .pq-logo-orbit {
+    animation: none !important;
+  }
 }
 
 @media (max-width: 899px) {
