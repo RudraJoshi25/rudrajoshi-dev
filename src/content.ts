@@ -12,7 +12,7 @@ export const projects: Project[] = [
     line: 'Ask about me. It answers from 58 passages and shows which ones it used.',
     problem: 'One research paper filled 69 of the 84 passages, so questions about me came back with wheelchair research.',
     approach: 'I gave each type of document its own passage size. Search runs twice, by keyword and by meaning, then ColBERT, a reranker, scores all 58 passages for the final order. A few passages that sum me up go with every question. An answer without a citation is blocked.',
-    result: 'It finds the right evidence for all 18 questions in my own test set, within its top eight passages. On 40 questions it had never been tuned on, it finds 97% of the evidence needed, up from 80%. The build fails below 90%.',
+    result: 'It finds the right evidence for all 18 questions in my own test set, within its top eight passages. On 40 more questions, written without seeing the documents, it finds 97% of the evidence needed, up from 80%. The build fails below 90%.',
     links: [{ label: 'GitHub', href: 'https://github.com/RudraJoshi25/personaquery-rag-agent' }] },
   { id: 'llmrouter', name: 'LLMRouter', kind: 'A gateway that picks the model', status: 'MVP, not load-tested', tags: ['AI apps', 'Backend'], scene: 'marbles',
     line: 'Easy prompts go to the cheap model. Hard ones earn the strong one.',
