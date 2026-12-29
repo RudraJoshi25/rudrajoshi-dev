@@ -1,25 +1,29 @@
-/* Card titles are the section names in PersonaQuery's own index: 58 chunks, one card each, in index order. */
-export const TITLES = [["cv", "Rudra Joshi"], ["cv", "Summary"], ["cv", "Technical skills"], ["cv", "Technical skills"], ["cv", "Key projects"], ["cv", "Key projects"], ["cv", "Key projects"], ["cv", "Key projects"], ["cv", "Publications and patents"], ["cv", "Experience"], ["cv", "Education"], ["aw", "IEEE Best Paper Award, AIST 2022"], ["aw", "Achiever's Award, GSFC University"], ["aw", "UOW Postgraduate Academic Excellence Scholarship (2023)"], ["aw", "Intelligent Face Recognition System using Deep Recurrent Neural Network"], ["aw", "GUJCOST / DST Short Term Training Programme, Machine Learning and IoT"], ["aw", "AI in Action Job Simulation, Forage"], ["aw", "Getting Started with Spring Boot"], ["aw", "Machine Learning with Python"], ["aw", "Introduction to Generative AI"], ["aw", "Game Development with Unity 3D, Workshop"], ["aw", "VIGYAN 2.0 Hackathon 2022, State Level Science Competition"], ["aw", "IoT Challenge 2020, Aakaar'20, IIT Bombay"], ["aw", "National Level E-Quiz on Artificial Intelligence and Machine Learning"], ["aw", "Online Quiz on Data Structures"], ["aw", "Quiz Competition on Fire and Safety"], ["aw", "Paper Presentation, International Conference Research Paper Presentation"], ["aw", "UOWx Record, Indigenous Nationals Event Assistant"], ["ed", "Master of Computer Science, University of Wollongong"], ["ed", "Subjects studied (Master of Computer Science)"], ["ed", "Highlights"], ["ed", "Bachelor of Technology, Computer Science and Engineering, GSFC University"], ["ed", "Subjects studied (B.Tech)"], ["ed", "Highlights"], ["li", "LinkedIn Profile"], ["li", "Headline"], ["li", "About"], ["li", "Independent AI Engineer, Jul 2023 – present"], ["li", "Android Developer, Technoride Solution Private Ltd, Vadodara, India (Jan 2023 – Jun 2023)"], ["li", "Multi Domain Intern, Tntra, Vadodara, India (Sep 2022 – Dec 2022)"], ["li", "Full Stack Intern (Summer Intern), Tntra, Vadodara, India (Jun 2022 – Jul 2022)"], ["li", "University of Wollongong, Master's degree (Jul 2023 – Jul 2025)"], ["li", "GSFC University, Bachelor of Technology, BTech (Aug 2019 – Jun 2023)"], ["li", "Skills"], ["li", "Skills"], ["li", "Honors"], ["li", "Publications and Patents"], ["li", "Projects"], ["pr", "PersonaQuery, grounded RAG over personal documents"], ["pr", "PersonaQuery, grounded RAG over personal documents"], ["pr", "PersonaQuery, grounded RAG over personal documents"], ["pr", "HealthEcho, symptom analysis chatbot"], ["pr", "JobPilot / job-agent, multi-agent job application pipeline"], ["pr", "JobPilot / job-agent, multi-agent job application pipeline"], ["pr", "Deep Reinforcement Learning, algorithm benchmarking study"], ["pr", "Cognitive-Chair, brain-sensing wheelchair"], ["pr", "Cognitive-Chair, brain-sensing wheelchair"], ["pr", "Personal portfolio site"]];
+/* One card per chunk of PersonaQuery's own index, in index order: group, then title. */
+import { PASSAGES as TITLES, cardAt } from '../../chat/passages.js';
+export { TITLES };
 export const STOCK = { cv: '#ffffff', aw: '#ffd63d', ed: '#93cff2', li: '#a5dec6', pr: '#ffc27a' };
 export const FILES = { cv: 'Rudra_CV.pdf', aw: 'awards-and-certifications.md', ed: 'education.md', li: 'linkedin-profile.md', pr: 'projects.md' };
-export const DRAWERS = /** @type {[number, number, string][]} */ ([
-  [1, 4, 'Profile and skills'], [5, 8, 'Projects, from my CV'], [9, 11, 'Work, study, papers'],
-  [12, 15, 'Awards and patent'], [16, 20, 'Certificates'], [21, 28, 'Hackathons and events'],
-  [29, 34, 'Two degrees'], [35, 43, 'Roles, in order'], [44, 48, 'Skills, in full'],
-  [49, 51, 'PersonaQuery'], [52, 54, 'HealthEcho, JobPilot'], [55, 58, 'Research and this site'],
-]).map(([from, to, name]) => ({ from, to, name }));
+/* Each drawer starts at the card with this title and runs up to the next drawer. */
+const FROM = [
+  ['Rudra Joshi', 'Profile and skills'], ['Key projects', 'Projects, from my CV'], ['Publications and patents', 'Work, study, papers'],
+  ['Publications, awards and certifications', 'Awards and patent'], ['GUJCOST', 'Certificates'], ['Game Development', 'Hackathons and events'],
+  ['Master of Computer Science', 'Two degrees'], ['Rudra Joshi on LinkedIn', 'Roles, in order'], ['University activities', 'Activities and skills'],
+  ['Projects', 'PersonaQuery, LLMRouter'], ['HealthEcho', 'HealthEcho, JobPilot'], ['Deep Reinforcement Learning', 'Research and this site'],
+].map(([title, name]) => ({ from: cardAt(title), name }));
+export const DRAWERS = FROM.map(({ from, name }, i) => ({ from, to: (FROM[i + 1]?.from ?? TITLES.length + 1) - 1, name }));
+const SKILLS = cardAt('Technical skills'), GATE = cardAt('Key projects') + 2, JOBS = cardAt('Experience'), PATENT = cardAt('Intelligent Face Recognition System'), ANDROID = cardAt('Android Developer'), SEARCH = cardAt('PersonaQuery retrieval pipeline'), CHAIR = cardAt('Cognitive-Chair');
 /* excerpts are verbatim fragments of the chunk */
 export const CARDS = {
-  3: { title: 'Technical skills', text: 'FastAPI, Express.js, Next.js, React, Node.js. AWS EC2, Docker, Git, GitHub Actions CI/CD, pytest' },
-  7: { title: 'Key projects, PersonaQuery', text: '18-case golden-set evaluation harness; a deterministic retrieval-quality gate that fails the build on regression' },
-  10: { title: 'Experience', text: 'Built and shipped web app modules in an industry workflow; completed multi-domain training (web dev, cloud, security)' },
-  15: { title: 'Intelligent Face Recognition System', text: 'Application No. 202211058943 A. Filed 15 October 2022. Published 21 October 2022, Patent Office Journal No. 42/2022' },
-  39: { title: 'Android Developer, Technoride', text: 'Built an Android application end-to-end with a Spring Boot REST API backend and a MySQL database' },
-  49: { title: 'PersonaQuery, grounded RAG', text: 'Fusion: Reciprocal Rank Fusion, k=60, chosen because it needs no score calibration between BM25 and cosine' },
-  56: { title: 'Cognitive-Chair, brain-sensing wheelchair', text: 'Controlled through EEG and EOG signals. Best Paper Award, AIST-2022' },
+  [SKILLS]: { title: 'Technical skills', text: 'FastAPI, Express.js, Next.js, React, Node.js. AWS EC2, Docker, Git, GitHub Actions CI/CD, pytest' },
+  [GATE]: { title: 'Key projects, PersonaQuery', text: '18-case golden-set evaluation harness; a deterministic retrieval-quality gate that fails the build on regression' },
+  [JOBS]: { title: 'Experience', text: 'Built and shipped web app modules in an industry workflow; completed multi-domain training (web dev, cloud, security)' },
+  [PATENT]: { title: 'Intelligent Face Recognition System', text: 'Application No. 202211058943 A. Filed 15 October 2022. Published: Patent Office Journal No. 42/2022, dated 21 October 2022' },
+  [ANDROID]: { title: 'Android Developer, Technoride', text: 'Built an Android application end-to-end with a Spring Boot REST API backend and a MySQL database' },
+  [SEARCH]: { title: 'PersonaQuery retrieval pipeline', text: 'Fusion: Reciprocal Rank Fusion, k=60, which combines ranks, so BM25 and cosine scores need no calibration' },
+  [CHAIR]: { title: 'Cognitive-Chair, brain-sensing wheelchair', text: 'Controlled through EEG and EOG signals. Won Best Paper at AIST 2022' },
 };
 export const QUESTIONS = [
-  { q: 'How does PersonaQuery find an answer?', a: 'It searches the cards twice, by keyword and by meaning, merges the two rankings, then has to cite what it used. If retrieval quality regresses, the build fails.', cards: [49, 7] },
-  { q: 'What have you published?', a: 'I co-authored a paper on a wheelchair steered by brain signals. It won Best Paper at AIST 2022. I also have a published Indian patent application on face recognition.', cards: [15, 56] },
-  { q: 'What have you built beyond AI?', a: 'An Android app with a Spring Boot API and MySQL at Technoride Solution, and web app modules as an intern at Tntra. My stack also covers React, Next.js and Docker.', cards: [3, 39, 10] },
+  { q: 'How does PersonaQuery find an answer?', a: 'It searches the cards twice, by keyword and by meaning, merges the two rankings, then has to cite what it used. If retrieval quality regresses, the build fails.', cards: [SEARCH, GATE] },
+  { q: 'What have you published?', a: 'I co-authored a paper on a wheelchair steered by brain signals. It won Best Paper at AIST 2022. I also have a published Indian patent application on face recognition.', cards: [PATENT, CHAIR] },
+  { q: 'What have you built beyond AI?', a: 'An Android app with a Spring Boot API and MySQL at Technoride Solution, and web app modules as an intern at Tntra. My stack also covers React, Next.js and Docker.', cards: [SKILLS, ANDROID, JOBS] },
 ];

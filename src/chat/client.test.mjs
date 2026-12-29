@@ -3,6 +3,8 @@ import test, { after, before } from 'node:test';
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
 import { ask, parse, scrub } from './client.ts';
+import { CARDS, GROUPS, PREPARED, cardOf } from './cards.ts';
+import { DRAWERS } from '../scenes/cabinet/data.js';
 import { me } from '../content.ts';
 
 const src = (id, snippet = `text ${id}`) => ({ id, file_name: 'projects.md', page_label: 'n/a', section: `Section ${id}`, relevance: 0.1, channel: 'hybrid', snippet });
@@ -46,6 +48,19 @@ test('refusals', async () => {
   const u = await ask('uncited', { base }); assert.equal(u.kind, 'refused'); assert.doesNotMatch(u.text, /pirate/);
 });
 test('raw passages when the model is down', async () => { const r = await ask('raw', { base }); assert.equal(r.kind, 'answer'); assert.equal(r.raw, true); });
+test('an answer marked degraded is raw too, whatever its wording', () => {
+  assert.equal(parse({ answer: 'a [[cite:1]]', degraded: true, sources: [src(1)] }).raw, true);
+  assert.throws(() => parse({ answer: 'Sorry.', degraded: true, sources: [] }), { code: 'server' });
+});
+test('an unknown passage keeps the title it came with', () => {
+  const s = parse({ answer: 'a [[cite:1]]', sources: [src(1)] }, cardOf).sources[0]; assert.deepEqual([s.card, s.title], [0, 'Section 1']);
+});
+test('cards sit in one block per document, and the drawers hold each card once', () => {
+  assert.deepEqual([...new Set(CARDS.map((c) => c.group))], GROUPS.map((g) => g.id));
+  assert.equal(CARDS.filter((c, i) => c.group !== CARDS[i - 1]?.group).length, GROUPS.length);
+  assert.deepEqual(DRAWERS.flatMap((d) => Array.from({ length: d.to - d.from + 1 }, (_, i) => d.from + i)), CARDS.map((_, i) => i + 1));
+  for (const s of PREPARED.flatMap((p) => p.sources)) assert.ok(s.snippet, s.title);
+});
 test('errors', async () => {
   await fails('limited', 'limited', 17); await fails('limitedBare', 'limited'); await fails('long', 'rejected');
   for (const q of ['broken', 'html', 'empty', 'down']) await fails(q, 'server');

@@ -30,8 +30,9 @@ export function parse(data: any, cardOf: (snippet: string) => number = () => 0):
       parts.push(order.indexOf(id) + 1);
     }
   });
+  const raw = data.degraded === true || /^I'm having trouble/.test(text); // quoted passages, or an apology: not a written answer
   if (!order.length) {
-    if (/^I'm having trouble/.test(text)) throw new AskError('server');
+    if (raw) throw new AskError('server');
     const known = /^(Not stated in the documents|Prompt injection detected|Question blocked|Request blocked|Empty question)/.test(text);
     return { kind: 'refused', text: known ? parts.join('') : 'The answer came back without a source, so I’m not showing it.' };
   }
@@ -40,7 +41,7 @@ export function parse(data: any, cardOf: (snippet: string) => number = () => 0):
     const title = plain(s.section), body = plain(snippet); // every passage opens with its own heading: show that once
     return { n: i + 1, card: cardOf(snippet), title: title || 'Untitled passage', file: plain(s.file_name) || 'Unknown document', snippet: title && body.startsWith(title) ? body.slice(title.length).trim() : body };
   });
-  return { kind: 'answer', parts, sources, raw: /^I'm having trouble/.test(text) };
+  return { kind: 'answer', parts, sources, raw };
 }
 
 export async function ask(question: string, o: { signal?: AbortSignal; base?: string; timeout?: number; cardOf?: (s: string) => number } = {}): Promise<Reply> {
