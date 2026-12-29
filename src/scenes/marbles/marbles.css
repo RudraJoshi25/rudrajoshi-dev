@@ -1,0 +1,29 @@
+.mar { --mar-rose: #ef93a4; --mar-wine: #4a0a1f; --mar-shell: #fbe9e6; --mar-yellow: #f5b400; --mar-u: min(10.87cqh, 6.25cqw); --mar-left: max(20px, calc(100cqw - 15.25 * var(--mar-u)));
+  position: relative; width: 100%; height: 100%; overflow: hidden; container-type: size; background: var(--mar-rose); color: var(--mar-wine); font: 400 17px/1.4 "Special Gothic", system-ui, sans-serif; font-synthesis: none; text-align: left; }
+.mar * { box-sizing: border-box; margin: 0; }
+.mar [hidden] { display: none; }
+.mar canvas, .mar-still { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; }
+.mar .mar-still { left: auto; width: 52%; object-fit: cover; }
+.mar-desk { position: absolute; left: var(--mar-left); top: calc(50cqh + .75 * var(--mar-u)); transform: translateY(-50%); width: calc(6 * var(--mar-u)); display: grid; gap: calc(.3 * var(--mar-u)); }
+.mar-say { font-size: clamp(17px, calc(.31 * var(--mar-u)), 28px); line-height: 1.28; text-wrap: pretty; }
+.mar-acts { display: flex; gap: 12px; }
+.mar button { min-height: 48px; padding: 0 24px; border-radius: 8px; border: 2px solid var(--mar-wine); font: 600 16px/1.1 "Special Gothic", system-ui, sans-serif; cursor: pointer; transition: background-color .12s, color .12s; }
+.mar-block { background: var(--mar-wine); color: var(--mar-shell); }
+.mar-pause { background: none; color: var(--mar-wine); }
+.mar .mar-block:hover { background: #1d3fc4; border-color: #1d3fc4; }
+.mar .mar-pause:hover, .mar .mar-pause[aria-pressed="true"] { background: var(--mar-shell); }
+.mar button:focus-visible { outline: 3px solid var(--mar-wine); outline-offset: 3px; }
+.mar:not(.mar-on) .mar-desk > * { visibility: hidden; }
+@container (max-aspect-ratio: 95/100) {
+  .mar-desk { display: contents; }
+  .mar-say { position: absolute; left: 20px; right: 20px; top: 20px; font-size: 18px; line-height: 1.35; }
+  .mar-acts { position: absolute; left: 20px; right: 20px; bottom: 20px; }
+  .mar button { padding: 0 16px; }
+  .mar .mar-block { flex: 1; background: var(--mar-shell); border-color: var(--mar-shell); color: var(--mar-wine); }
+  .mar .mar-block:hover { background: var(--mar-yellow); border-color: var(--mar-yellow); }
+  .mar .mar-pause { border-color: var(--mar-shell); color: var(--mar-shell); }
+  .mar .mar-pause:hover, .mar .mar-pause[aria-pressed="true"] { color: var(--mar-wine); }
+  .mar button:focus-visible { outline-color: var(--mar-yellow); }
+  .mar .mar-still { width: 100%; }
+}
+html:not(.moves) .mar * { transition: none !important; }

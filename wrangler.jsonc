@@ -1,8 +1,10 @@
-﻿{
+{
+  // Before the first deploy: onboard rudrajoshi.dev for Email Sending, verify the inbox as a destination address, then `npx wrangler secret put CONTACT_TO`.
   "name": "rudrajoshi-dev",
-  "compatibility_date": "2026-10-26",
-  "assets": {
-    "directory": "./build",
-    "not_found_handling": "404-page"
-  }
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./dist", "binding": "ASSETS", "not_found_handling": "404-page", "run_worker_first": ["/api/*"] },
+  "send_email": [{ "name": "EMAIL", "allowed_sender_addresses": ["site@rudrajoshi.dev"] }],
+  "ratelimits": [{ "name": "LIMIT", "namespace_id": "2501", "simple": { "limit": 3, "period": 60 } }],
+  "vars": { "CONTACT_FROM": "site@rudrajoshi.dev" }
 }

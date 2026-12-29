@@ -1,0 +1,34 @@
+.q-count { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.q { position: relative; }
+.q-list, .q-news { position: absolute; border-radius: 10px; background: var(--coal); color: var(--bone); }
+/* Width is energy: a quest at rest is thin, a finished one has fired. */
+.q-list { top: calc(var(--bar) + 8px); right: 0; width: min(340px, 100vw - 2 * var(--edge)); padding: 20px 22px; display: grid; gap: 14px; font: 1.0625rem/1.15 var(--display); }
+.q-list[hidden] { display: none; }
+.q-list li { color: var(--ash); font-variation-settings: 'wght' 420, 'wdth' 92; }
+.q-list .q-done { color: var(--bone); font-variation-settings: 'wght' 800, 'wdth' 104; }
+/* The news stays inside the bar, over the links beside the counter, so it never covers the page. Reaching for the bar moves it away. */
+.q-news { z-index: 3; top: 8px; right: calc(100% + 12px); height: calc(var(--bar) - 16px); width: max-content; max-width: calc(50vw - var(--edge) - 210px); display: flex; flex-wrap: wrap; align-items: center; align-content: center; gap: 4px 10px; padding: 0 16px; }
+.nav-end:has(.q-news) .nav-links { opacity: 0; }
+.nav:is(:focus-within, :hover) { .q-news { visibility: hidden; } .nav-links { opacity: 1; } }
+.fired .q-news { visibility: hidden; }
+.q-news strong { font: 1.0625rem/1 var(--display); font-variation-settings: 'wght' 850, 'wdth' 92; animation: q-fire .7s .45s var(--ease) backwards; }
+.q-news span { color: var(--ash); font-size: .9375rem; }
+.q-news { animation: q-in .3s .4s var(--ease) backwards; } .q-last { animation-delay: 2.4s; }
+/* One signal runs along the bar and ends at the counter. */
+.q-axon { position: fixed; left: 0; top: calc(var(--bar) - 2px); width: 100%; height: 2px; overflow: clip; }
+.q-axon::before { content: ''; position: absolute; inset: 0; background: var(--spark); transform: translateX(-100%); animation: q-run .95s cubic-bezier(.5, 0, .3, 1); }
+.nav[data-over=light] .q-axon::before { background: var(--black); }
+@keyframes q-run { from { transform: translateX(-100%) scaleX(.3); } 55% { transform: translateX(20%) scaleX(.6); } to { transform: translateX(100%) scaleX(.08); } }
+@keyframes q-in { from { opacity: 0; transform: translateY(-8px); } }
+@keyframes q-fire { from { font-variation-settings: 'wght' 100, 'wdth' 50; } }
+@media (max-width: 760px) {
+  .q { position: static; } .q .q-count { position: absolute; left: var(--edge); top: 0; }
+  .nav nav .q-count { display: none; }
+  .q-list { left: var(--edge); right: auto; }
+  .q-news { left: var(--edge); right: calc(var(--edge) + 56px); width: auto; max-width: none; gap: 2px 10px; padding: 0 14px; }
+  .q-news strong { font-size: .9375rem; font-variation-settings: 'wght' 800, 'wdth' 84; } .q-news span { font-size: .875rem; line-height: 1.2; }
+  .menu .q { position: absolute; top: 16px; left: 0; z-index: 1; }
+  .nav .menu .q-count:focus-visible { outline-offset: 2px; }
+  .q-axon { transform: scaleX(-1); }
+}
+@media (min-width: 380px) and (max-width: 760px) { .nav nav .q-some .q-count { display: inline-flex; } }

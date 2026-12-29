@@ -1,0 +1,24 @@
+.ta { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100svh; padding: calc(var(--bar) + 24px) var(--edge) 72px; overflow: clip; }
+.ta-nerves { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.ta h2 { position: relative; width: min(100%, 900px); }
+.ta-head { display: block; width: 100%; height: auto; overflow: visible; font-size: 208px; font-weight: 800; font-stretch: 88%; letter-spacing: 0; fill: var(--bone); }
+.ta ul { position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px clamp(28px, 5vw, 76px); margin-top: clamp(20px, 4svh, 40px); }
+.ta li a { display: block; padding: 12px 6px; font: 600 clamp(1.25rem, 2vw, 1.75rem)/1.2 var(--display); font-stretch: 90%; text-decoration: none; transition: font-stretch .4s var(--ease), color .2s; }
+.ta li a:is(:hover, :focus-visible) { font-stretch: 122%; color: var(--spark); }
+.ta-form { position: relative; display: grid; grid-template-columns: 1fr 1fr auto; gap: 26px 32px; align-items: end; width: min(100%, 720px); margin-top: clamp(28px, 6svh, 60px); }
+.ta-field { position: relative; padding-top: 22px; } .ta-message { grid-column: 1 / 3; } .ta-name { grid-column: 1; } .ta-email { grid-column: 2 / 4; }
+/* each field is a fibre, like the one in Ask my AI; it lights when it is in use */
+.ta-field :is(input, textarea) { display: block; width: 100%; min-height: 44px; max-height: 9.2em; padding: 6px 0 10px; border: 0; border-bottom: 3px solid #8d8373; border-radius: 0; outline: 0; background: var(--black); resize: none; field-sizing: content; font: 560 1.25rem/1.35 var(--display); font-stretch: 88%; transition: border-color .2s; }
+.ta-field input { field-sizing: fixed; }
+.ta-field :is(input, textarea):is(:focus, [aria-invalid]) { border-color: var(--spark); }
+.ta-field label { position: absolute; left: 0; top: 28px; color: var(--ash); font: 560 1.25rem/1.35 var(--display); font-stretch: 88%; pointer-events: none; transform-origin: 0 0; transition: transform .25s var(--ease); }
+.ta-field :is(input, textarea):is(:focus, :not(:placeholder-shown)) + label { transform: translateY(-28px) scale(.72); }
+.ta-err { margin-top: 6px; color: var(--spark); font-size: .9375rem; }
+.ta-form .btn { min-width: 108px; }
+.ta-trap { position: absolute; left: -9999px; width: 1px; height: 1px; }
+.ta-said { grid-column: 1 / -1; min-height: 1.5em; margin-top: -10px; color: var(--ash); } .ta-said a { color: var(--bone); }
+.ta-sent { position: relative; margin-top: clamp(28px, 6svh, 60px); outline: 0; font: 640 clamp(1.5rem, 3vw, 2.25rem)/1.2 var(--display); color: var(--spark); text-align: center; }
+.ta-small { position: absolute; bottom: 14px; padding: 12px; color: var(--ash); font-size: .875rem; text-decoration: none; }
+.ta-small:hover { color: var(--bone); }
+@media (max-width: 600px) { .ta-form { grid-template-columns: minmax(0, 1fr); gap: 18px; } .ta-form > .ta-field { grid-column: 1; } .ta-form .btn { width: 100%; } .ta-said { margin-top: 0; } }
+@media (scripting: none) { .ta-form { display: none; } }

@@ -1,0 +1,36 @@
+.cab { --cab-ink: oklch(24% .05 233); --cab-paper: oklch(98.5% .008 230); --cab-wall: oklch(82% .07 233); --cab-edge: clamp(20px, 4.4cqw, 64px);
+  position: relative; width: 100%; height: 100%; overflow: hidden; container-type: size; background: var(--cab-wall); color: var(--cab-ink); font: 400 17px/1.5 "Public Sans", system-ui, sans-serif; font-synthesis: none; text-align: left; }
+.cab * { box-sizing: border-box; margin: 0; }
+.cab [hidden] { display: none; }
+.cab canvas, .cab-still { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; }
+.cab .cab-still { left: auto; width: 60%; object-fit: cover; }
+.cab button, .cab select { font: inherit; color: inherit; cursor: pointer; }
+.cab :focus-visible { outline: 3px solid var(--cab-ink); outline-offset: 3px; }
+.cab-ask, .cab-reply { position: absolute; z-index: 1; left: max(var(--cab-edge), calc(50cqw - 840px + var(--cab-edge))); top: 50%; transform: translateY(-50%); width: min(33cqw, 450px); }
+.cab-lead { font: 720 clamp(24px, 2.35cqw, 36px)/1.12 Besley, Rockwell, Georgia, serif; letter-spacing: -.02em; text-wrap: balance; }
+.cab-qs { display: grid; margin-top: 28px; }
+.cab-qs button { background: none; border: 0; border-top: 1.5px solid var(--cab-ink); text-align: left; padding: 12px 0; min-height: 48px; font-weight: 600; transition: transform .22s cubic-bezier(.2, .7, .2, 1); }
+.cab-qs button:last-child { border-bottom: 1.5px solid var(--cab-ink); }
+.cab-qs button:hover { transform: translateX(8px); }
+.cab-pick { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 20px; }
+.cab-pick select { flex: 1 1 180px; min-width: 0; height: 48px; padding: 0 12px; background: var(--cab-paper); border: 1.5px solid var(--cab-ink); border-radius: 9px; }
+.cab-reply { max-height: calc(100% - 48px); overflow-y: auto; outline: 0; padding: 4px; margin-left: -4px; }
+.cab-reply h3 { font: 720 clamp(26px, 2.7cqw, 42px)/1.04 Besley, Rockwell, Georgia, serif; letter-spacing: -.028em; text-wrap: balance; }
+.cab-text { margin-top: 20px; font-size: 19px; line-height: 1.42; }
+.cab-reply ul { list-style: none; padding: 0; margin-top: 20px; display: grid; gap: 6px; }
+.cab-reply li { display: grid; grid-template-columns: 2.6em minmax(0, 1fr); align-items: center; background: var(--cab-stock); border-radius: 5px; padding: 8px 12px; font-size: 16px; font-weight: 500; line-height: 1.25; }
+.cab-reply li b { font: 720 19px/1 Besley, Rockwell, Georgia, serif; }
+.cab-note { margin-top: 16px; font-size: 15px; }
+.cab .cab-shut { margin-top: 16px; min-height: 48px; padding: 0 24px; background: none; border: 1.5px solid var(--cab-ink); border-radius: 9px; font-weight: 600; }
+.cab .cab-shut:hover { background: var(--cab-ink); color: var(--cab-paper); }
+.cab:not(.cab-on) :is(.cab-ask, .cab-reply) { visibility: hidden; }
+@container (max-width: 760px) or (max-aspect-ratio: 9/10) {
+  .cab-ask, .cab-reply { transform: none; left: 0; right: 0; width: auto; padding: 16px 20px; margin: 0; }
+  .cab-ask { top: 0; padding-bottom: 0; }
+  .cab-lead { font-size: 21px; } .cab-qs { margin-top: 12px; } .cab-qs button { font-size: 16px; padding: 10px 0; } .cab-pick { margin-top: 12px; }
+  .cab-reply { top: auto; bottom: 0; max-height: 58%; background: oklch(82% .07 233 / .98); /* fully opaque, Chrome drops the whole canvas behind it */ }
+  .cab-reply h3 { font-size: 24px; } .cab-text { margin-top: 10px; font-size: 16px; } .cab-reply ul { margin-top: 12px; } .cab-note { margin-top: 10px; }
+  .cab .cab-shut { position: sticky; bottom: 0; box-shadow: 0 8px 0 12px var(--cab-wall); width: 100%; margin-top: 12px; background: var(--cab-ink); color: var(--cab-paper); }
+  .cab .cab-still { width: 100%; top: auto; height: 56%; } .cab-open .cab-still { top: 0; height: 46%; }
+}
+html:not(.moves) .cab * { transition: none !important; }

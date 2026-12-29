@@ -1,0 +1,63 @@
+.pa { overflow-x: clip; }
+.pa-box { position: relative; padding-bottom: 190px; }
+.pa-box h2 { position: relative; z-index: 1; max-width: 6em; min-height: 190px; }
+.pa-nerve { position: absolute; inset: 0 auto auto 0; overflow: visible; pointer-events: none; }
+.pa-ice { fill: var(--nerve); }
+.pa-skin { fill: #191714; stroke: var(--nerve); }
+.pa-hatch, .pa-loops { fill: none; stroke: var(--nerve); stroke-linecap: round; }
+.pa-hatch { opacity: .62; } .pa-loops { opacity: .9; }
+.pa-core { fill: none; stroke: var(--spark); stroke-linecap: round; stroke-dasharray: 1 1; stroke-dashoffset: 1; opacity: 0; }
+.pa-node { fill: var(--spark); transform-box: fill-box; transform-origin: center; transform: scale(0); }
+.pa-out { fill: none; stroke: var(--spark); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 1 1; stroke-dashoffset: 1; opacity: 0; transition: stroke-dashoffset .7s var(--ease), opacity .1s; }
+
+/* Four rows. The later, smaller stops share a row, in the order the signal passes them. */
+.pa ol { position: relative; display: grid; grid-template: minmax(344px, auto) minmax(310px, auto) minmax(310px, auto) minmax(270px, auto) / repeat(12, minmax(0, 1fr)); column-gap: 32px; }
+.pa li { display: flex; align-items: center; }
+.pa li:nth-child(1) { grid-area: 1 / 4 / 2 / 12; padding-top: 52px; }
+.pa li:nth-child(2) { grid-area: 2 / 4 / 3 / 11; }
+.pa li:nth-child(3) { grid-area: 3 / 4 / 4 / 7; }
+.pa li:nth-child(4) { grid-area: 3 / 7 / 4 / 13; }
+.pa li:nth-child(5) { grid-area: 4 / 1 / 5 / 4; }
+.pa li:nth-child(6) { grid-area: 4 / 4 / 5 / 7; }
+.pa li:nth-child(7) { grid-area: 4 / 7 / 5 / 10; }
+.pa li:nth-child(n+5) { align-items: start; padding-top: 58px; }
+.pa-when { font: 560 1.125rem/1.15 var(--display); font-stretch: 100%; color: var(--nerve); white-space: nowrap; margin-bottom: 10px; }
+.pa h3 { font-size: 1.3rem; line-height: 1.12; font-stretch: 100%; letter-spacing: -.01em; }
+.pa-where { margin-top: 6px; line-height: 1.4; }
+.pa-note { color: var(--ash); margin-top: 4px; line-height: 1.4; }
+.pa-big .pa-when { font-size: clamp(1.3rem, 1.8vw, 1.65rem); }
+.pa-big h3 { font-size: clamp(1.9rem, 3.5vw, 3.2rem); line-height: 1; font-stretch: 108%; letter-spacing: -.02em; }
+.pa-big .pa-where { margin-top: 12px; font-size: 1.1875rem; }
+
+/* asleep until the signal arrives; without JS or with reduced motion everything is simply awake */
+.pa-box[data-live] .pa-skin, .pa-box[data-live] .pa-hatch, .pa-box[data-live] .pa-loops { transition: opacity .5s, fill .5s; }
+.pa-box[data-live] .pa-seg:not([data-s='past'], [data-s='now']) .pa-hatch { opacity: .16; }
+.pa-box[data-live] .pa-seg:not([data-s='past'], [data-s='now']) .pa-loops { opacity: .4; }
+.pa-box[data-live] .pa-seg:not([data-s='past'], [data-s='now']) .pa-skin { stroke-opacity: .55; }
+.pa-seg[data-s='now'] .pa-core { opacity: 1; stroke-dashoffset: 0; transition: stroke-dashoffset .12s linear; }
+.pa-seg[data-s='past'] .pa-core { opacity: 0; stroke-dashoffset: 0; transition: opacity .45s; }
+.pa-seg .pa-node { transition: transform .4s var(--ease); }
+.pa-seg[data-s='now'] .pa-node { transform: scale(1); transition: transform .14s .08s; }
+.pa-knobs { transition: fill .3s .5s; }
+.pa-nerve[data-end] .pa-knobs { fill: var(--spark); }
+.pa-nerve[data-end] .pa-out { opacity: 1; stroke-dashoffset: 0; }
+.pa-box[data-live] .pa-when { transition: color .3s; }
+.pa-box[data-live] h3, .pa-box[data-live] .pa-where { transition: color .4s; }
+.pa-box[data-live] li:not([data-on]) .pa-when { color: var(--ash); }
+.pa-box[data-live] li:not([data-on]) :is(h3, .pa-where) { color: var(--ash); }
+
+@media (max-width: 1200px) { .pa ol { grid-template-rows: minmax(330px, auto) minmax(310px, auto) minmax(336px, auto) minmax(300px, auto); } }
+@media (max-width: 791px) {
+  .pa-box { padding-bottom: 170px; }
+  .pa-box h2 { min-height: 236px; }
+  .pa ol { display: block; }
+  .pa li, .pa li:nth-child(n) { min-height: 168px; padding: 14px 0 14px 100px; }
+  .pa li.pa-big { min-height: 206px; }
+  .pa li:first-child { padding-top: 44px; }
+  .pa h3 { font-size: 1.2rem; }
+  .pa-when { font-size: 1.0625rem; margin-bottom: 8px; }
+  .pa-big h3 { font-size: clamp(1.6rem, 7.4vw, 2.2rem); font-stretch: 100%; }
+  .pa-big .pa-where { font-size: 1.0625rem; margin-top: 8px; }
+}
+@media (max-width: 359px) { .pa li, .pa li:nth-child(n) { padding-left: 88px; } .pa li > div { min-width: 0; } .pa-when, .pa-big .pa-when { font-size: 1.0625rem; } .pa-big h3 { font-size: 1.45rem; } .pa h3 { overflow-wrap: anywhere; } }
+@media (max-width: 760px) { .section.pa { padding-block: 64px 8px; } }

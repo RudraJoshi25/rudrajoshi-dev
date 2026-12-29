@@ -1,0 +1,29 @@
+.pin { --pin-ink: oklch(21% .022 225); --pin-lit: oklch(94% .008 215); --pin-edge: clamp(20px, 4cqw, 64px);
+  position: relative; width: 100%; height: 100%; overflow: hidden; container-type: size; color: var(--pin-ink); font: 400 17px/1.5 "Pin Text", system-ui, sans-serif; font-synthesis: none; text-align: left;
+  background: linear-gradient(98deg, oklch(78% .017 215), oklch(83% .014 215) 24%, oklch(74% .019 218) 61%, oklch(78% .017 215)); }
+.pin * { box-sizing: border-box; margin: 0; }
+.pin-stage { position: absolute; inset: 0; }
+.pin canvas, .pin-still { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; }
+.pin .pin-still { left: auto; width: 55%; object-fit: cover; }
+.pin:has(.pin-still) :is(.pin-say, .pin-ends, .pin-desk) { right: calc(55% + 24px); }
+.pin-say { position: absolute; left: var(--pin-edge); right: var(--pin-edge); top: clamp(20px, 4cqh, 48px); pointer-events: none; }
+.pin-say h3 { font: 800 clamp(40px, 6cqw, 92px)/.96 "Pin Slab", Rockwell, serif; letter-spacing: -.03em; }
+.pin-say p { margin-top: 10px; max-width: 80ch; font-size: 20px; line-height: 1.4; }
+.pin-ends { position: absolute; left: var(--pin-edge); right: var(--pin-edge); bottom: 84px; display: flex; justify-content: space-between; gap: 24px; pointer-events: none; font-size: 20px; font-weight: 600; line-height: 1.2; }
+.pin-ends p:last-child { text-align: right; }
+.pin-desk { position: absolute; left: var(--pin-edge); right: var(--pin-edge); bottom: 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 24px; }
+.pin-desk label { display: flex; align-items: center; gap: 20px; font-weight: 600; }
+.pin input { appearance: none; width: min(420px, 40cqw); height: 44px; margin: 0; background: none; cursor: pointer; --pin-track: linear-gradient(to right, var(--pin-ink) var(--pin-v), var(--pin-lit) var(--pin-v)); }
+.pin input::-webkit-slider-runnable-track { height: 8px; border-radius: 4px; background: var(--pin-track); }
+.pin input::-moz-range-track { height: 8px; border-radius: 4px; background: var(--pin-track); }
+.pin input::-webkit-slider-thumb { appearance: none; width: 28px; height: 28px; margin-top: -10px; border: 0; border-radius: 50%; background: var(--pin-ink); }
+.pin input::-moz-range-thumb { width: 28px; height: 28px; border: 0; border-radius: 50%; background: var(--pin-ink); }
+.pin input:focus-visible { outline: 3px solid var(--pin-ink); outline-offset: 2px; border-radius: 4px; }
+.pin:not(.pin-on) :is(.pin-say, .pin-ends, .pin-desk) { visibility: hidden; }
+@container (max-aspect-ratio: 9/10) {
+  .pin-say h3 { font-size: 48px; } .pin-say p { margin-top: 8px; font-size: 18px; }
+  .pin-ends { bottom: 118px; font-size: 17px; } .pin-ends p { max-width: 11em; } .pin-ends p:last-child { max-width: 12em; }
+  .pin-desk { bottom: 16px; } .pin-desk label { flex: 1 0 100%; flex-direction: column; align-items: stretch; gap: 0; } .pin input { width: 100%; }
+  .pin .pin-still { width: 100%; top: auto; bottom: 136px; height: calc(100% - 300px); }
+  .pin:has(.pin-still) :is(.pin-say, .pin-ends, .pin-desk) { right: var(--pin-edge); }
+}

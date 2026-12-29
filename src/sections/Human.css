@@ -1,0 +1,66 @@
+.hum-head h2 { font-size: clamp(3rem, 7.6vw, 8rem); line-height: .86; max-width: 4.6em; }
+.hum-head p { margin-top: 22px; color: var(--ash); font-size: 1.1875rem; }
+/* --x --y --w --h: where the ink is inside the figure's 400 by 320 stage, so a figure is laid out by its drawing and not by the air around it */
+.hum-guitar { --x: 54; --y: 71; --w: 281; --h: 200; }
+.hum-basketball { --x: 86; --y: 27; --w: 228; --h: 276; }
+.hum-drawing { --x: 59; --y: 89; --w: 280; --h: 159; }
+.hum-travel { --x: 101; --y: 47; --w: 214; --h: 234; }
+.hum-growth { --x: 95; --y: 30; --w: 210; --h: 246; }
+.hum-games { --x: 62; --y: 74; --w: 308; --h: 194; }
+.hum-obj { position: relative; aspect-ratio: var(--w) / var(--h); }
+.hum-fig figcaption { position: relative; z-index: 1; width: max-content; }
+.hum-fig h3 { font-size: clamp(1.5rem, 3vw, 3.1rem); font-stretch: 86%; font-weight: 540; white-space: nowrap; transition: font-stretch .5s var(--ease), font-weight .5s var(--ease); }
+.hum-fig:is(:hover, :focus-within) h3 { font-stretch: 118%; font-weight: 740; }
+.hum-fig p { margin-top: 6px; color: var(--ash); line-height: 1.35; }
+.hum-sound { min-height: 44px; font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .3em; }
+.hum-sound:hover, .hum-sound[aria-pressed='true'] { color: var(--spark); }
+
+/* the spread: one composed plate, 1320 by 1120, that scales as a whole */
+@media (min-width: 761px) {
+  .hum:not(.is-plain) .hum-head { position: absolute; z-index: 1; }
+  .hum:not(.is-plain) .hum-spread { position: relative; aspect-ratio: 1320 / 1120; }
+  .hum:not(.is-plain) .hum-fig { position: absolute; }
+  .hum:not(.is-plain) figcaption { position: absolute; }
+  .hum-guitar { left: 40.5%; top: 0; width: 59.5%; } .hum:not(.is-plain) .hum-guitar figcaption { left: 63%; top: 66%; }
+  .hum-basketball { left: 0; top: 27%; width: 32%; } .hum:not(.is-plain) .hum-basketball figcaption { left: 71%; top: 96%; }
+  .hum-drawing { left: 42%; top: 53%; width: 25%; } .hum:not(.is-plain) .hum-drawing figcaption { left: 63%; top: 96%; }
+  .hum-travel { left: 77%; top: 50%; width: 20%; } .hum:not(.is-plain) .hum-travel figcaption { left: 0; top: 102%; }
+  .hum-games { left: 7%; top: 78.5%; width: 29%; } .hum:not(.is-plain) .hum-games figcaption { left: 83%; top: 86%; }
+  .hum-growth { left: 57%; top: 78%; width: 16%; } .hum:not(.is-plain) .hum-growth figcaption { left: 104%; top: 74%; }
+}
+
+/* Hairline's stage and its palette, from the site's tokens. The active stroke is the signal colour and nothing else is. */
+.hum-stage { position: absolute; width: calc(400 / var(--w) * 100%); left: calc(var(--x) / var(--w) * -100%); top: calc(var(--y) / var(--h) * -100%); aspect-ratio: 5 / 4; touch-action: pan-y; user-select: none; -webkit-user-select: none; border-radius: 12px;
+  --hl-hi: var(--spark); --hl-edge: var(--nerve); --hl-mid: color-mix(in srgb, var(--nerve) 62%, var(--black)); --hl-lo: color-mix(in srgb, var(--nerve) 36%, var(--black)); }
+.hum-stage.is-still { pointer-events: none; }
+.hum-stage svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: visible; }
+.hum-stage :where(path, ellipse) { fill: var(--black); stroke: var(--hl-mid); stroke-width: 1.5; vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-linecap: round; transition: stroke .26s; }
+.hum-stage :where(.nf) { fill: none; }
+.hum-stage :where(.fo) { stroke: none; }
+.hum-stage :where(.sil) { stroke: var(--hl-edge); }
+.hum-stage :where(.lo) { stroke: var(--hl-lo); }
+.hum-stage :where(.hi) { stroke: var(--hl-hi); stroke-width: 2.25; }
+.hum-stage :where(.dash) { stroke-dasharray: 1 5; }
+.hum-stage :where(.dot) { stroke: none; fill: var(--hl-hi); }
+.hum-stage :where(.dot.m) { fill: var(--hl-edge); }
+.hum-stage :where(.dot.off) { fill: var(--hl-lo); }
+
+
+/* the drawings failed to load: the six lines, set as a list */
+.is-plain .hum-spread { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 40px 32px; margin-top: 56px; }
+
+@media (max-width: 760px) {
+  .section.hum { padding-block: 64px 8px; }
+  .hum:not(.is-plain) .hum-fig { margin: 44px 0 0; }
+  .hum-fig h3 { font-size: 2rem; }
+  .hum-fig figcaption { margin-top: 8px; max-width: 100%; }
+  .hum-guitar .hum-obj { width: 100%; }
+  .hum:not(.is-plain) .hum-guitar { margin-top: 4px; }
+  .hum-basketball .hum-obj { width: 62%; } .hum:not(.is-plain) .hum-basketball figcaption { max-width: 58%; margin: -14px 0 0 42%; }
+  .hum-drawing .hum-obj { width: 78%; }
+  .hum-travel .hum-obj { width: 58%; margin-left: 40%; } .hum:not(.is-plain) .hum-travel figcaption { margin: -72px 0 0; }
+  .hum-growth .hum-obj { width: 52%; }
+  .hum-games .hum-obj { width: 84%; margin-left: 14%; }
+}
+@media (max-width: 359px) { .hum-travel h3 { font-size: 1.6rem; } }
+.hum { overflow-x: clip; }

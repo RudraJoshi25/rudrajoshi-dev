@@ -1,0 +1,17 @@
+@import '@fontsource-variable/anybody/standard.css';
+@import '@fontsource-variable/schibsted-grotesk';
+:root {
+  --black: #08090b;      /* the page */
+  --coal: #141311;       /* raised surface */
+  --line: #302d29;
+  --bone: #f3f0e8;       /* text */
+  --ash: #aaa59b;        /* second text, 8:1 on black */
+  --nerve: #c6bba9;        /* neurons at rest */
+  --spark: #e5b06a;      /* a neuron firing: the one accent, used for action and signal only */
+  --display: 'Anybody Variable', 'Arial Black', sans-serif;
+  --text: 'Schibsted Grotesk Variable', system-ui, sans-serif;
+  --edge: max(clamp(20px, 4.2vw, 64px), (100vw - 1560px) / 2);  /* the one left edge every heading shares */
+  --bar: 72px;           /* nav height */
+  --ease: cubic-bezier(.2, .8, .2, 1);
+}
+@media (max-width: 760px) { :root { --bar: 60px; } }

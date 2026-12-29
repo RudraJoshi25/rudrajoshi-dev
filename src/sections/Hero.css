@@ -1,0 +1,46 @@
+.hero { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 52%; align-items: center; min-height: 100svh; --gap: max(0px, (100vw - 1760px) / 2); padding: 0 var(--gap); }
+.hero-say { padding: calc(var(--bar) + 16px) 0 40px calc(var(--edge) - var(--gap)); position: relative; z-index: 1; }
+.hero h1 { max-width: 9.6em; font-size: clamp(2.25rem, min(5.3vw, 10svh), 6rem); line-height: .96; font-stretch: normal; letter-spacing: -.015em; font-variation-settings: 'wght' 680, 'wdth' 96; }
+.hero-sure { font-variation-settings: 'wght' 900, 'wdth' 150; }
+.hero-unsure { font-variation-settings: 'wght' 260, 'wdth' 64; letter-spacing: 0; white-space: nowrap; }
+.hero-say > p { text-wrap: balance; max-width: 29em; margin-top: clamp(16px, 3svh, 30px); color: var(--ash); font-size: 1.125rem; }
+.hero-do { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: clamp(18px, 3.4svh, 36px); }
+
+.hero-stage { position: relative; height: 100svh; min-height: 520px; }
+.hero-head { position: absolute; inset: calc(var(--bar) - 8px) 0 84px; transition: transform .7s var(--ease); }
+.hero-head img { position: absolute; inset: 0; }
+.hero-head canvas, .hero-head img { width: 100%; height: 100%; object-fit: contain; }
+/* The scattered cells thin out toward the edges of the canvas; no hard box. */
+.hero-head canvas { mask-image: linear-gradient(90deg, transparent, #000 14%, #000 90%, transparent); }
+.hero-head { mask-image: linear-gradient(#000 78%, transparent); }
+.is-open .hero-head { transform: scale(.84); }
+.hero-mess { position: absolute; bottom: 36px; left: 0; right: 0; display: flex; align-items: center; justify-content: center; gap: 18px; }
+.hero-mess .btn { min-width: 148px; }
+.hero-mess p { color: var(--ash); font-size: .9375rem; line-height: 1.4; text-wrap: balance; }
+
+.hero-lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.hero-lines path { fill: none; stroke: var(--nerve); stroke-width: 1.5; stroke-linecap: round; stroke-dasharray: 1; animation: hero-grow .8s var(--ease) backwards; }
+@keyframes hero-grow { from { stroke-dashoffset: 1; } }
+.hero-specs li { position: absolute; font: 1.25rem/1 var(--display); white-space: nowrap; opacity: 0; font-variation-settings: 'wght' 100, 'wdth' 50; transition: opacity .2s, font-variation-settings .6s var(--ease); pointer-events: none; }
+.is-open .hero-specs li { opacity: 1; font-variation-settings: 'wght' 760, 'wdth' 100; }
+.hero-guitar { left: 3%; top: max(17%, var(--bar) + 12px); } .hero-basketball { left: 0; top: 47%; } .hero-drawing { left: 4%; top: 77%; }
+.hero-travel { right: calc(5% + 30px); top: max(15%, var(--bar) + 12px); } .hero-games { right: calc(4% + 30px); top: 45%; } .hero-growth { right: calc(4% + 30px); top: 76%; }
+
+@media (max-width: 1100px) { .hero-specs li { font-size: 1.0625rem; } }
+@media (max-width: 760px) {
+  .hero { display: flex; flex-direction: column-reverse; align-items: stretch; justify-content: flex-end; }
+  .hero-stage { flex: 1 0 45svh; height: auto; min-height: 280px; }
+  .hero-head { inset: calc(var(--bar) - 8px) 0 52px; }
+  .hero-mess { bottom: 0; gap: 14px; padding: 0 var(--edge); justify-content: space-between; }
+  .hero-mess .btn { min-width: 0; min-height: 44px; padding: 0 14px; flex: none; }
+  .hero-say { padding: clamp(14px, 2.6svh, 28px) var(--edge) 20px; }
+  .hero-say > p { font-size: 1rem; line-height: 1.45; margin-top: 12px; }
+  .hero-do { margin-top: 16px; } .hero-do .btn { flex: 1; padding: 0 12px; }
+  .hero-specs li { font-size: 1rem; }
+  .is-open .hero-specs li { font-variation-settings: 'wght' 740, 'wdth' 88; }
+  .hero-specs .hero-guitar, .hero-specs .hero-basketball, .hero-specs .hero-drawing { left: var(--edge); }
+  .hero-specs .hero-travel, .hero-specs .hero-games, .hero-specs .hero-growth { right: var(--edge); }
+  .hero-guitar, .hero-travel { top: max(21%, var(--bar) + 12px); } .hero-basketball, .hero-games { top: 47%; } .hero-drawing, .hero-growth { top: 74%; }
+}
+@media (scripting: none) { .hero-head canvas, .hero-mess { display: none; } }
+.hero-motion { min-height: 44px; color: var(--bone); text-decoration: underline; text-underline-offset: .22em; }

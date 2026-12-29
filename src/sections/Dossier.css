@@ -1,0 +1,78 @@
+.dos { --top: 64px; position: fixed; inset: 0; width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; background: var(--black); color: var(--bone); overflow: hidden auto; overscroll-behavior: contain; }
+.dos::backdrop { background: none; }
+.dos-bar { position: sticky; top: 0; z-index: 3; height: var(--top); padding: 0 var(--edge); display: flex; align-items: center; gap: 28px; background: var(--black); }
+.dos-bar h2 { font-size: 1.375rem; margin-right: auto; white-space: nowrap; }
+.dos-bar button { min-height: 44px; color: var(--ash); }
+.dos-bar button:hover { color: var(--spark); }
+.dos-bar .dos-x { color: var(--bone); font-weight: 650; }
+/* The first screen: what it is in one sentence, the scene, and the way to the rest. */
+.dos-body { display: grid; grid-template: auto minmax(340px, 1fr) auto / 100%; min-height: calc(100dvh - var(--top)); }
+.dos-body::before { content: ''; grid-area: 1 / 1 / 4 / 2; height: calc(100dvh - var(--top)); visibility: hidden; }
+.dos-line { grid-area: 1 / 1; padding: 6px var(--edge) 22px; font: 600 clamp(1.25rem, 2.2vw, 2rem)/1.15 var(--display); font-stretch: 100%; letter-spacing: -.015em; text-wrap: balance; }
+.dos-stage { grid-area: 2 / 1; position: relative; }
+.dos-foot { grid-area: 3 / 1; display: flex; justify-content: space-between; align-items: center; gap: 24px; min-height: 56px; padding: 4px var(--edge); color: var(--ash); }
+.dos-foot button { min-height: 44px; flex: none; color: var(--bone); font-weight: 650; text-decoration: underline var(--spark) 2px; text-underline-offset: 6px; }
+.dos-foot button:hover { color: var(--spark); }
+.dos-host { position: absolute; inset: 0; overflow: hidden; }
+/* The card's picture only flies; a scene then loads behind the plain colour of its own room. */
+.dos-poster { position: absolute; inset: 0; overflow: hidden; background: var(--room, var(--flat)); transition: opacity .5s, visibility .5s; }
+.dos-poster[data-gone] { opacity: 0; visibility: hidden; }
+.dos-poster img { width: 100%; height: 100%; object-fit: cover; transition: opacity .35s; }
+.dos:not([data-still], [data-fly], [data-state='fail']) .dos-poster img { opacity: 0; }
+.dos[data-fly] :is(.dos-poster, .dos-poster img) { transition-duration: .12s; }
+.dos-wait { position: absolute; left: var(--edge); bottom: 24px; color: var(--black); opacity: 0; }
+.dos[data-state='wait']:not([data-fly]) .dos-wait { opacity: 1; transition: opacity .3s .7s; }
+.dos[data-fly] .dos-stage { z-index: 4; }
+.dos[data-fly] .dos-host { visibility: hidden; }
+[data-dos='personaquery'] { --room: oklch(82% .07 233); }
+[data-dos='llmrouter'] { --room: #ef93a4; }
+[data-dos='cognitive-chair'] { --room: oklch(78% .017 215); }
+/* What shows above a still that is shorter than its box: the wall of that picture. */
+[data-dos='jobpilot'] { --wall: #eec415; }
+[data-dos='healthecho'] { --wall: #5fc1a7; }
+[data-dos='deep-rl'] { --wall: #b295e5; }
+.dos-fail { position: absolute; left: var(--edge); bottom: 20px; padding: 10px 14px; background: var(--black); border-radius: 8px; }
+
+.dos-story { scroll-margin-top: var(--top); padding: clamp(28px, 5vh, 56px) var(--edge) clamp(56px, 9vh, 110px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr); gap: clamp(36px, 6vh, 72px) 48px; }
+.dos-story dl { grid-column: 1 / -1; display: grid; gap: clamp(24px, 4vh, 44px); }
+.dos-story dl > div { display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; }
+.dos-story dl { grid-template-columns: subgrid; }
+.dos-story dt { font: 600 1.25rem/1.3 var(--display); font-stretch: 100%; padding-top: .2em; }
+.dos-story dd { font-size: clamp(1.1875rem, 1.6vw, 1.5rem); line-height: 1.5; max-width: 38em; text-wrap: pretty; }
+.dos-act { grid-column: 2; display: flex; flex-wrap: wrap; gap: 12px; }
+.dos-next { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: baseline; text-align: left; margin-top: clamp(16px, 5vh, 56px); padding-top: 28px; border-top: 1px solid var(--line); color: var(--ash); }
+.dos-next b { color: var(--bone); font: 700 clamp(2.2rem, 6.4vw, 6rem)/.95 var(--display); font-stretch: 80%; letter-spacing: -.03em; transition: font-stretch .5s var(--ease), color .2s; }
+.dos-next:hover b, .dos-next:focus-visible b { font-stretch: 125%; color: var(--spark); }
+
+/* No scene: the art stands beside the story at its own proportions. */
+@media (min-width: 901px) {
+  .dos[data-still] .dos-body { grid-template: auto auto 1fr / auto minmax(0, 1fr); }
+  .dos[data-still] .dos-body::before { content: none; }
+  .dos[data-still] .dos-line { grid-area: 1 / 2; padding: clamp(20px, 4vh, 44px) var(--edge) 0 clamp(32px, 4.5vw, 72px); font-size: clamp(1.75rem, 2.9vw, 2.75rem); line-height: 1.08; }
+  .dos[data-still] .dos-stage { grid-area: 1 / 1 / 4 / 2; position: sticky; top: var(--top); height: calc(100dvh - var(--top)); max-width: 46vw; aspect-ratio: 4 / 5; }
+  .dos[data-still] .dos-foot { grid-area: 2 / 2; padding-left: clamp(32px, 4.5vw, 72px); }
+  .dos[data-still] .dos-foot button { display: none; }
+  .dos[data-still] .dos-story { grid-area: 3 / 2; display: flex; flex-direction: column; gap: 32px; padding-left: clamp(32px, 4.5vw, 72px); padding-top: 20px; }
+  .dos[data-still] .dos-story dl { display: grid; grid-template-columns: 1fr; gap: 20px; }
+  .dos[data-still] .dos-story dl > div { grid-template-columns: 1fr; }
+  .dos[data-still] .dos-story dd { font-size: 1.1875rem; }
+  .dos[data-still] .dos-next { display: block; }
+  .dos[data-still] .dos-next b { display: block; margin-top: 10px; font-size: clamp(2rem, 4vw, 3.6rem); }
+}
+@media (max-width: 900px) {
+  .dos-bar { gap: 18px; }
+  .dos[data-still] .dos-poster { background: linear-gradient(var(--wall) 50%, var(--flat) 50%); }
+  .dos[data-still] .dos-poster img { object-fit: contain; }
+}
+@media (max-width: 700px) {
+  .dos { --top: 56px; }
+  .dos-bar { gap: 14px; }
+  .dos-bar h2 { font-size: 1.0625rem; font-stretch: 90%; }
+  .dos-line { padding-bottom: 16px; }
+  .dos-foot { gap: 16px; font-size: .9375rem; line-height: 1.3; }
+  .dos-story { display: flex; flex-direction: column; gap: 28px; }
+  .dos-story dl { display: grid; grid-template-columns: 1fr; }
+  .dos-story dl > div { grid-template-columns: 1fr; gap: 6px; }
+  .dos-next { display: block; }
+  .dos-next b { display: block; margin-top: 10px; }
+}

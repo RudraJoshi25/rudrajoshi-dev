@@ -1,0 +1,22 @@
+@import './tokens.css';
+*, *::before, *::after { box-sizing: border-box; }
+html { overflow-x: clip; background: var(--black); color: var(--bone); scroll-padding-top: var(--bar); -webkit-text-size-adjust: 100%; }
+body { margin: 0; font: 400 1.0625rem/1.55 var(--text); overflow-x: clip; }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+h1, h2, h3 { font-family: var(--display); font-stretch: 115%; font-weight: 640; line-height: 1; letter-spacing: -.02em; text-wrap: balance; }
+h2 { font-size: clamp(2.3rem, 5.4vw, 5rem); }
+a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px; }
+button, input, textarea, select { font: inherit; color: inherit; }
+button { background: none; border: 0; padding: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--spark); outline-offset: 4px; border-radius: 4px; }
+canvas, img, video { display: block; max-width: 100%; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; border-radius: 10px; font-weight: 600; text-decoration: none; background: var(--bone); color: var(--black); transition: background .2s; }
+.btn:hover { background: var(--spark); }
+.btn.line { background: none; color: var(--bone); box-shadow: inset 0 0 0 1.5px var(--line); }
+.btn.line:hover { box-shadow: inset 0 0 0 1.5px var(--spark); }
+.section { position: relative; padding: clamp(96px, 14vh, 180px) var(--edge); }
+/* boot.js puts .moves on <html> unless the visitor's device asks for reduced motion and they have not switched it on here. */
+html:not(.moves) :is(*, *::before, *::after), html:not(.moves) { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+html.moves:focus-within { scroll-behavior: smooth; }  /* links glide; a restored position does not */

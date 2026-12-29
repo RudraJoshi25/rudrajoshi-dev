@@ -1,0 +1,9 @@
+@font-face { font-family: Anybody; src: url(/404.woff2) format('woff2'); font-weight: 100 900; font-stretch: 50% 150%; }
+:root { --black: #08090b; --bone: #f3f0e8; --ash: #aaa59b; --spark: #e5b06a; }
+body { margin: 0; min-height: 100svh; display: grid; align-items: center; background: var(--black); color: var(--bone); font: 1.125rem/1.55 system-ui, sans-serif; }
+main { padding: 24px clamp(20px, 4.2vw, 64px); }
+h1 { max-width: 7em; margin: 0; font: 900 clamp(2.6rem, 11vw, 9rem)/.92 Anybody, system-ui, sans-serif; font-stretch: 118%; text-wrap: balance; }
+p { max-width: 32em; margin: 28px 0; color: var(--ash); }
+a { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 10px; background: var(--bone); color: var(--black); font-weight: 600; text-decoration: none; }
+a:hover { background: var(--spark); }
+a:focus-visible { outline: 2px solid var(--spark); outline-offset: 4px; }
