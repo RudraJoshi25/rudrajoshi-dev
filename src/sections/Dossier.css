@@ -11,8 +11,9 @@
 .dos-line { grid-area: 1 / 1; padding: 6px var(--edge) 22px; font: 600 clamp(1.25rem, 2.2vw, 2rem)/1.15 var(--display); font-stretch: 100%; letter-spacing: -.015em; text-wrap: balance; }
 .dos-stage { grid-area: 2 / 1; position: relative; }
 .dos-foot { grid-area: 3 / 1; display: flex; justify-content: space-between; align-items: center; gap: 24px; min-height: 56px; padding: 4px var(--edge); color: var(--ash); }
-.dos-foot button { min-height: 44px; flex: none; color: var(--bone); font-weight: 650; text-decoration: underline var(--spark) 2px; text-underline-offset: 6px; }
-.dos-foot button:hover { color: var(--spark); }
+.dos-foot p { flex: 1; }
+.dos-foot :is(button, a) { display: inline-flex; align-items: center; min-height: 44px; flex: none; color: var(--bone); font-weight: 650; text-decoration: underline var(--spark) 2px; text-underline-offset: 6px; }
+.dos-foot :is(button, a):hover { color: var(--spark); }
 .dos-host { position: absolute; inset: 0; overflow: hidden; }
 /* The card's picture only flies; a scene then loads behind the plain colour of its own room. */
 .dos-poster { position: absolute; inset: 0; overflow: hidden; background: var(--room, var(--flat)); transition: opacity .5s, visibility .5s; }

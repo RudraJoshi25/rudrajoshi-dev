@@ -3,7 +3,7 @@ import { projects, skillGroups, skills } from '../content';
 import { calm, emit } from '../lib/bus';
 import './Stack.css';
 
-const GAP = 40, POINTS = 40, MAX = 5, SOMA = skills.length, BLACK = [8, 9, 11], BONE = [243, 240, 232];
+const GAP = 40, MAX = 5, SOMA = skills.length, BLACK = [8, 9, 11], BONE = [243, 240, 232];
 /* Each group's stain, borrowed from the project scenes, the sector it grows into (0 is right, then clockwise by 60 degrees) and where its name sits. */
 const STAIN: Record<string, { rgb: number[]; rest?: number[]; dir: number; tag: [number, number] }> = {
   AI: { rgb: [201, 184, 155], dir: 0, tag: [252, -62] },
@@ -75,16 +75,16 @@ const rgb = (c: number[]) => `rgb(${c.join(' ')})`;
 const lum = (c: number[]) => c.map((v) => (v /= 255) <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4).reduce((s, v, i) => s + v * [0.2126, 0.7152, 0.0722][i], 0);
 const contrast = (a: number[], b: number[]) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
 /* How strong the stain is after n points, and the ink that reads on it. A cell without points is already alive in its colour. */
-function stain(group: string, n: number, open: boolean) {
+function stain(group: string, n: number) {
   const base = STAIN[group].rgb, body = n ? mix(BLACK, base, [0, 0.62, 0.72, 0.82, 0.91, 1][n]) : STAIN[group].rest ?? mix(BLACK, base, lum(base) > 0.3 ? 0.42 : 0.46);
   const ink = contrast(body, BLACK) > contrast(body, BONE) ? BLACK : BONE;
-  return { body: rgb(body), ink: rgb(ink), wall: rgb(n ? mix(base, BONE, 0.42) : mix(BLACK, mix(base, BONE, 0.42), open ? 1 : 0.7)), deep: rgb(mix(body, BLACK, 0.26)) };
+  return { body: rgb(body), ink: rgb(ink), wall: rgb(mix(base, BONE, 0.42)), deep: rgb(mix(body, BLACK, 0.26)) };
 }
 const byId = new Map(projects.map((p) => [p.id, p]));
 
 export default function Stack() {
   const [narrow, setNarrow] = useState(false), [spent, setSpent] = useState<number[]>(() => skills.map(() => 0));
-  const [pick, setPick] = useState(0), [fire, setFire] = useState<{ from: number; n: number } | null>(null), [note, setNote] = useState('');
+  const [pick, setPick] = useState(0), [fire, setFire] = useState<{ from: number; n: number } | null>(null);
   const root = useRef<HTMLDivElement>(null);
   const { cells, bridges, box } = narrow ? NARROW : WIDE;
   useEffect(() => {
@@ -93,28 +93,24 @@ export default function Stack() {
     return () => m.removeEventListener('change', set);
   }, []);
 
-  const total = spent.reduce((a, b) => a + b, 0), left = Math.max(0, POINTS - total);
-  const isOpen = (id: number) => id === SOMA || spent[id] > 0 || cells[id].near.some((n) => n === SOMA || spent[n] > 0);
+  const total = spent.reduce((a, b) => a + b, 0);
   const send = (from: number) => { if (!calm()) setFire((s) => ({ from, n: (s?.n ?? 0) + 1 })); };
 
   const add = (id: number) => {
     setPick(id);
     if (id === SOMA) return light();
-    const name = skills[id].name;
-    if (!isOpen(id)) return setNote(`${name} is closed. Fill a cell next to it first.`);
-    if (spent[id] >= MAX) return setNote(`${name} is full.`);
-    if (!left) return setNote('No points left. Take some back, or light everything.');
+    if (spent[id] >= MAX) return;
     setSpent(spent.map((v, i) => (i === id ? v + 1 : v)));
-    setNote(''); send(id);
+    send(id);
     if (total + 1 >= 10) emit('quest', 'skills');
   };
   const take = (id: number) => {
     setPick(id);
     if (id === SOMA || !spent[id]) return;
-    setSpent(spent.map((v, i) => (i === id ? v - 1 : v))); setNote('');
+    setSpent(spent.map((v, i) => (i === id ? v - 1 : v)));
   };
-  const light = () => { setSpent(skills.map(() => MAX)); setPick(SOMA); setNote(''); send(SOMA); emit('quest', 'skills'); };
-  const reset = () => { setSpent(skills.map(() => 0)); setFire(null); setNote(''); };
+  const light = () => { setSpent(skills.map(() => MAX)); setPick(SOMA); send(SOMA); emit('quest', 'skills'); };
+  const reset = () => { setSpent(skills.map(() => 0)); setFire(null); };
 
   /* Arrow keys go to the nearest cell that way across the comb. */
   const key = (e: KeyboardEvent, id: number) => {
@@ -133,15 +129,15 @@ export default function Stack() {
     if (to >= 0) root.current?.querySelector<HTMLElement>(`[data-cell="${to}"]`)?.focus();
   };
 
-  const colours = useMemo(() => skills.map((s, i) => stain(s.group, spent[i], isOpen(i))), [spent, narrow]); // eslint-disable-line
+  const colours = useMemo(() => skills.map((s, i) => stain(s.group, spent[i])), [spent]);
   const place = (c: Cell): CSSProperties => {
     const w = WIDE.cells[c.id].at, n = NARROW.cells[c.id].at, pc = (v: number) => `${v.toFixed(2)}%`;
     const pos = (p: P, b: number[]) => [pc((p[0] - b[0]) / b[2] * 100), pc((p[1] - b[1]) / b[3] * 100)], [x, y] = pos(w, WIDE.box), [nx, ny] = pos(n, NARROW.box);
     return { '--x': x, '--y': y, '--nx': nx, '--ny': ny, '--late': `${fire?.from === SOMA ? c.ring * 130 : 0}ms`, color: c.id === SOMA ? undefined : colours[c.id].ink } as CSSProperties;
   };
   const button = (c: Cell) => <button type="button" data-cell={c.id} className={`stk-cell${c.id === SOMA ? ' stk-soma' : ''}`} style={place(c)} tabIndex={pick === c.id ? 0 : -1}
-    aria-label={c.id === SOMA ? 'Light everything' : `${c.name}, ${spent[c.id]} of ${MAX} points, ${isOpen(c.id) ? 'open' : 'closed'}`}
-    onClick={() => add(c.id)} onContextMenu={(e) => { e.preventDefault(); take(c.id); }} onFocus={() => { setPick(c.id); setNote(''); }} onKeyDown={(e) => key(e, c.id)}><span>{c.name}</span></button>;
+    aria-label={c.id === SOMA ? 'Light everything' : `${c.name}, ${spent[c.id]} of ${MAX} points`}
+    onClick={() => add(c.id)} onContextMenu={(e) => { e.preventDefault(); take(c.id); }} onFocus={() => setPick(c.id)} onKeyDown={(e) => key(e, c.id)}><span>{c.name}</span></button>;
 
   const here = cells[pick], proof = byId.get(here.proof), n = pick === SOMA ? 0 : spent[pick];
   const shot = fire && cells[fire.from];
@@ -175,7 +171,7 @@ export default function Stack() {
       {skillGroups.map((g) => { const own = cells.filter((c) => c.group === g), sum = own.reduce((a, c) => a + spent[c.id], 0), [x, y] = STAIN[g].tag, [nx, ny] = NARROW.cells[own[0].id].at, pc = (v: number) => `${v.toFixed(2)}%`;
         return <div key={g} role="group" aria-label={g} className="stk-group">
           <h3 style={{ '--x': pc((x - WIDE.box[0]) / WIDE.box[2] * 100), '--y': pc((y - WIDE.box[1]) / WIDE.box[3] * 100), '--nx': pc((nx - NARROW.box[0]) / NARROW.box[2] * 100), '--ny': pc((ny - 68 - NARROW.box[1]) / NARROW.box[3] * 100),
-            color: stain(g, 1, true).wall, fontStretch: `${88 + 24 * sum / (own.length * MAX)}%` } as CSSProperties}>{g}</h3>
+            color: stain(g, 1).wall, fontStretch: `${88 + 24 * sum / (own.length * MAX)}%` } as CSSProperties}>{g}</h3>
           {own.map((c) => <span key={c.id} className="stk-slot">{button(c)}</span>)}
         </div>; })}
     </div>
@@ -186,19 +182,18 @@ export default function Stack() {
         {pick === SOMA ? <p>This one fills all {skills.length} cells at once.</p> : proof
           ? <><p className="stk-in">{here.group}. I used it in {proof.name}.</p></>
           : <><p className="stk-in">{here.group}</p><p className="stk-line">{here.proof}.</p></>}
-        <p className="stk-mini">{pick === SOMA ? `All ${skills.length} at once` : proof ? <>{left}<span className="stk-pts"> points</span> left</> : here.proof}</p>
+        <p className="stk-mini">{pick === SOMA ? `All ${skills.length} at once` : proof ? `${n} of ${MAX}` : here.proof}</p>
       </div>
-      <p className="stk-note" aria-live="polite">{note}</p>
       <div className="stk-do">
         {pick !== SOMA && <div className="stk-step">
           <button type="button" onClick={() => take(pick)} disabled={!n} aria-label={`Take a point back from ${here.name}`}><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12" /></svg></button>
           <span>{n} of {MAX}</span>
-          <button type="button" onClick={() => add(pick)} aria-disabled={!isOpen(pick) || n === MAX || !left} aria-label={`Add a point to ${here.name}`}><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M10 4v12" /></svg></button>
+          <button type="button" onClick={() => add(pick)} aria-disabled={n === MAX} aria-label={`Add a point to ${here.name}`}><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M10 4v12" /></svg></button>
         </div>}
-        {proof && (proof.scene ? <button type="button" className="btn" aria-label={`Open ${proof.name}`} onClick={() => emit('project', proof.id)}><span className="stk-verb">Open&nbsp;</span>{proof.name}</button> : <a className="btn" href="#work" aria-label={`See ${proof.name}`}><span className="stk-verb">See&nbsp;</span>{proof.name}</a>)}
+        {proof && <button type="button" className="btn" aria-label={`Open ${proof.name}`} onClick={() => emit('project', proof.id)}><span className="stk-verb">Open&nbsp;</span>{proof.name}</button>}
       </div>
     </aside>
     </div>
-    <div className="stk-all"><span>{left} {left === 1 ? 'point' : 'points'} left</span><button type="button" onClick={light}>Light everything</button><button type="button" onClick={reset}>Reset</button></div>
+    <div className="stk-all"><button type="button" onClick={light}>Light everything</button><button type="button" onClick={reset}>Reset</button></div>
   </section>;
 }

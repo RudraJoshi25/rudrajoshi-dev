@@ -13,13 +13,13 @@ export const projects: Project[] = [
     problem: 'One research paper filled 69 of the 84 passages, so questions about me came back with wheelchair research.',
     approach: 'I gave each type of document its own passage size and capped how much one source can fill. Search runs twice, by keyword and by meaning, then the rankings are fused and reranked. An answer without a citation is blocked.',
     result: 'It finds the right evidence for 17 of 18 questions in my own test set, within its top eight passages. The build fails below 90%. The one it still misses is “Summarize my professional profile.”',
-    links: [{ label: 'Source', href: 'https://github.com/RudraJoshi25/personaquery-rag-agent' }] },
+    links: [{ label: 'GitHub', href: 'https://github.com/RudraJoshi25/personaquery-rag-agent' }] },
   { id: 'llmrouter', name: 'LLMRouter', kind: 'A gateway that picks the model', status: 'MVP, not load-tested', tags: ['AI apps', 'Backend'], scene: 'marbles',
     line: 'Easy prompts go to the cheap model. Hard ones earn the strong one.',
     problem: 'Sending every prompt to the strongest model wastes money, and one provider going down takes the product with it.',
     approach: 'A Go gateway asks a Python service to score each prompt from 0 to 1. From 0.5 up it takes the strong model. It reads the first line of an answer before committing, so it can still switch provider.',
     result: 'If the strong model goes down, the cheap one answers and the reply is marked as degraded. All 53 tests pass. The scorer still gets fooled: it rates “Is P equal to NP?” as easy. Claude wrote the first version at my direction.',
-    links: [{ label: 'Source', href: 'https://github.com/RudraJoshi25/LLMRouter' }] },
+    links: [{ label: 'GitHub', href: 'https://github.com/RudraJoshi25/LLMRouter' }] },
   { id: 'cognitive-chair', name: 'Cognitive Chair', kind: 'Published research', status: 'Best Paper, AIST 2022', tags: ['Research'], scene: 'pins',
     line: 'A wheelchair steered by brain and eye signals.',
     problem: 'An electric wheelchair needs a joystick, and some people cannot use one.',
@@ -41,7 +41,7 @@ export const projects: Project[] = [
     problem: 'One good training run can flatter a weak algorithm.',
     approach: 'DDPG, TD3, SAC and PPO on continuous control tasks in Gym and MuJoCo, organised as six research questions.',
     result: 'It compares reward convergence, training stability and sample efficiency instead of a single best score.',
-    links: [{ label: 'Source', href: 'https://github.com/RudraJoshi25/Deep-Reinforcement-Learning' }] },
+    links: [{ label: 'GitHub', href: 'https://github.com/RudraJoshi25/Deep-Reinforcement-Learning' }] },
 ];
 
 /* Newest first. `big` marks the three a reader should not miss. */

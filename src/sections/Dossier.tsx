@@ -127,6 +127,7 @@ export default function Dossier() {
             {state === 'fail' && <p className="dos-fail" role="status">The live version didn’t load, so this is a still.</p>}
           </div>
           <div className="dos-foot"><p>{p.kind}. {p.status}.</p>
+            {p.links.map(l => <a key={l.href} href={l.href} target="_blank" rel="noreferrer">{l.label}</a>)}
             <button onClick={() => story.current!.scrollIntoView({ behavior: calm() ? 'auto' : 'smooth' })}>How it works</button></div>
           <div className="dos-story" ref={story}>
             <dl>
@@ -135,7 +136,6 @@ export default function Dossier() {
               <div><dt>Result</dt><dd>{p.result}</dd></div>
             </dl>
             <div className="dos-act">
-              {p.links.map(l => <a key={l.href} className="btn" href={l.href} target="_blank" rel="noreferrer">{l.label}</a>)}
               <button className="btn line" onClick={() => { question.current = `What is ${p.name}, and how does it work?`; close(); }}>Ask my AI about this</button>
             </div>
             <button className="dos-next" onClick={() => emit('project', next.id)}><span>Next project</span><b>{next.name}</b></button>
