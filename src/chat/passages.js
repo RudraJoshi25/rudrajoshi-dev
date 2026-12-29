@@ -48,7 +48,7 @@ export const PASSAGES = [
   ["ed","Research and activities, B.Tech","1w1wpjr"],
   ["li","Rudra Joshi on LinkedIn","1a7ui6c"],
   ["li","About","trm2ma"],
-  ["li","Work experience","1u4dovm"],
+  ["li","Work experience","fc1iis"],
   ["li","Independent AI Engineer, Jul 2023 – present","15kfo01"],
   ["li","Android Developer, Technoride Solution Private Ltd, Vadodara, India (Jan 2023 – Jun 2023)","1y5zohw"],
   ["li","Multi Domain Intern, Tntra, Vadodara, India (Sep 2022 – Dec 2022)","1j4hxu2"],
