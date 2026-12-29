@@ -79,6 +79,7 @@ test('only the public address gets through, wherever a private one sits', () => 
   const all = JSON.stringify(r); assert.doesNotMatch(all, /example|400/);
   assert.equal(r.parts[0], `Write to ${'[address removed]'}, or ${'[address removed]'}.`);
   assert.equal(r.sources[0].snippet, `Phone: [number removed] Email: ${'[address removed]'} Sydney`);
+  assert.equal(scrub('Email: rudrajoshi.x@example.com, a.joshi@example.com'), `Email: ${me.email}, ${'[address removed]'}`);
   assert.equal(parse({ answer: 'Not stated in the documents. Try who@example.com', sources: [] }).text, `Not stated in the documents. Try ${'[address removed]'}`);
 });
 test('the passage is matched on its original text', () => { let got; parse({ answer: 'a [[cite:1]]', sources: [src(1, 'mail who@example.com')] }, (s) => { got = s; return 1; }); assert.equal(got, 'mail who@example.com'); });

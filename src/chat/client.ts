@@ -1,4 +1,5 @@
 /* PersonaQuery over HTTP. Everything the page knows about the endpoint is in this file: swap it to stream. */
+import { me } from '../content.ts';
 export type Part = string | number;                       // text, or the number of a source
 export type Source = { n: number; card: number; title: string; file: string; snippet: string };
 export type Reply = { kind: 'answer'; parts: Part[]; sources: Source[]; raw: boolean } | { kind: 'refused'; text: string };
@@ -13,7 +14,8 @@ const BASE = (import.meta.env?.VITE_PERSONAQUERY_URL || 'https://personaquery-kd
    Phone shapes: +country, leading 0, ten or eleven digits, 3-3-4 and 5-5. Years, dates and the 12-digit patent number are not phone numbers. */
 const MAIL = /[\w.%+-]+\s?(?:@|[([{]\s?at\s?[)\]}])\s?(?:[\w-]+(?:\.|\s?[([{]\s?dot\s?[)\]}]\s?))+[a-z]{2,}|(?<![\w.%+-])(?!(?:recall|precision|hit|hit-rate)@)[\w.%+-]+@[\w.-]*(?=(?:…|\.{3})?(?:$|\s*\[\[cite))/gi;
 const PHONE = /(?<![\w./-])(?:\+\s?\(?\d[\d\s().-]{6,}\d|\(?0(?!\.)[\d\s().-]{7,}\d|\d{10,11}|(?:61|91)[\s-]?\d(?:[\s-]?\d){8,9}|\(?\d{3}\)?[\s.-]\d{3}[\s.-]\d{3,4}|\d{5}[\s-]\d{5})(?!\d)/g;
-export const scrub = (s: string) => s.replace(MAIL, '[address removed]').replace(PHONE, '[number removed]');
+/* RJ's own address on the CV becomes the public one, so "how do I contact him" still has an answer. */
+export const scrub = (s: string) => s.replace(MAIL, (m) => /^rudra[._]?joshi/i.test(m) ? me.email : '[address removed]').replace(PHONE, '[number removed]');
 const plain = (s: unknown) => scrub((typeof s === 'string' ? s : '').replace(/\*\*|^#+ /gm, '').trim());
 
 /** The server answers 200 for refusals too: a blocked question or "Not stated in the documents" arrives with no sources. */

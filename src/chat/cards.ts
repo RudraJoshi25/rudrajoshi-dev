@@ -22,7 +22,7 @@ export const TEXT: Record<number, string> = {
   [NOW]: "Rudra's current work is self-directed: building PersonaQuery and HealthEcho end-to-end",
   [ANDROID]: 'Rudra built an Android application end-to-end with a Spring Boot REST API backend and a MySQL database',
   [SEARCH]: 'Search by meaning … dense embeddings … Search by keyword: BM25 … Fusion: Reciprocal Rank Fusion, k=60, which combines ranks',
-  [ABOUT_PQ]: 'Grounding: only the passages an answer cites are returned as its sources … A generated answer with no citation is blocked and replaced with cited text from the documents',
+  [ABOUT_PQ]: 'Grounding: only the passages an answer cites are returned as its sources … a generated answer with no citation is replaced with cited text from the documents',
   [CHECKS]: 'On every push, CI runs ruff, the full pytest suite and both retrieval gates; the build fails if hit-rate@8 drops below 0.90',
   [CHAIR]: 'An AI-based brain-sensing wheelchair for paraplegic and quadriplegic users, controlled through EEG and EOG signals … Rudra co-authored the paper, which won Best Paper at AIST 2022 and is on IEEE Xplore',
 };

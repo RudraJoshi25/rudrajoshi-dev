@@ -107,7 +107,7 @@ export default function Ask() {
           {view.s === 'work' && <p className="ask-text">{slow ? 'Waking up. This can take a minute.' : 'Searching.'}</p>}
 
           {view.s === 'answer' && <>
-            {view.raw && <p className="ask-note">The language model is down, so these are the raw passages.</p>}
+            {view.raw && <p className="ask-note">No written answer this time, so these are the raw passages.</p>}
             <p className="ask-text">{tie(view.parts).map((p, i) => typeof p === 'string' ? p
               : Array.isArray(p) ? <span key={i} className="ask-tie">{p[0]}{cite(p[1], i)}</span> : cite(p, i))}</p>
             <div id="ask-src">{open !== null && sources[open - 1] && <blockquote className="ask-src"><p>{sources[open - 1].snippet}</p><cite>{sources[open - 1].title}</cite></blockquote>}</div>
